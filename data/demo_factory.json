@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "provenance": "SYNTHETIC demonstration case. Every number below is an illustrative engineering assumption, not an observation from a real factory. See data/README.md.",
+  "factory": {
+    "meta": {
+      "name": "Demo actuator assembly line",
+      "synthetic": true,
+      "description": "Six-station electromechanical actuator assembly line in a U-shaped layout (synthetic case study).",
+      "version": "1.0"
+    },
+    "calendar": {
+      "shift_clock_min": 480,
+      "planned_break_min": 30,
+      "scheduled_min": 450,
+      "warmup_min": 120,
+      "shifts_per_year": 250
+    },
+    "demand_units_per_shift": 100,
+    "stations": [
+      {
+        "id": "S1", "name": "Parts kitting and feed", "process": "kitting", "servers": 1,
+        "components": [{"id": "kit", "name": "Pick and kit parts", "mean_min": 3.3, "cv": 0.15}],
+        "failures": [],
+        "footprint": {"x": 3.0, "y": 11.0, "w": 2.4, "d": 2.0}, "node": "N_S1"
+      },
+      {
+        "id": "S2", "name": "Mechanical subassembly", "process": "subassembly", "servers": 1,
+        "components": [{"id": "subasm", "name": "Gear train subassembly", "mean_min": 3.7, "cv": 0.2}],
+        "failures": [],
+        "footprint": {"x": 7.0, "y": 11.0, "w": 2.4, "d": 2.0}, "node": "N_S2"
+      },
+      {
+        "id": "S3", "name": "Press-fit assembly", "process": "press", "servers": 1,
+        "components": [{"id": "press", "name": "Bearing press-fit", "mean_min": 3.5, "cv": 0.08}],
+        "failures": [
+          {"id": "S3_hyd", "name": "Press hydraulic fault", "mtbf_op_min": 300, "response_min": 4, "repair_mean_min": 14, "repair_cv": 0.6}
+        ],
+        "footprint": {"x": 11.0, "y": 11.0, "w": 2.4, "d": 2.2}, "node": "N_S3"
+      },
+      {
+        "id": "S4", "name": "Fastening and manual assembly", "process": "fastening", "servers": 1,
+        "components": [
+          {"id": "load", "name": "Load and orient housing", "mean_min": 1.0, "cv": 0.2},
+          {"id": "fasten", "name": "Drive 8 screws (manual driver)", "mean_min": 2.4, "cv": 0.3},
+          {"id": "check", "name": "Visual check and unload", "mean_min": 0.8, "cv": 0.25}
+        ],
+        "failures": [],
+        "footprint": {"x": 15.2, "y": 11.0, "w": 2.8, "d": 2.2}, "node": "N_S4"
+      },
+      {
+        "id": "S5", "name": "Electrical and functional test", "process": "test", "servers": 1,
+        "components": [{"id": "test", "name": "Connect and run functional test", "mean_min": 3.9, "cv": 0.08}],
+        "failures": [
+          {"id": "S5_fix", "name": "Tester fixture fault", "mtbf_op_min": 150, "response_min": 3, "repair_mean_min": 9, "repair_cv": 0.5}
+        ],
+        "footprint": {"x": 20.5, "y": 4.4, "w": 3.2, "d": 2.6}, "node": "N_S5"
+      },
+      {
+        "id": "S6", "name": "Final inspection and packing", "process": "pack", "servers": 1,
+        "components": [{"id": "pack", "name": "Inspect, label and pack", "mean_min": 3.4, "cv": 0.2}],
+        "failures": [],
+        "footprint": {"x": 10.0, "y": 4.6, "w": 2.8, "d": 2.2}, "node": "N_S6"
+      }
+    ],
+    "buffers": [
+      {"id": "B12", "kind": "conveyor", "capacity": 4, "footprint": {"x": 5.0, "y": 11.0, "w": 1.6, "d": 0.6}},
+      {"id": "B23", "kind": "conveyor", "capacity": 4, "footprint": {"x": 9.0, "y": 11.0, "w": 1.6, "d": 0.6}},
+      {"id": "B34", "kind": "conveyor", "capacity": 3, "footprint": {"x": 13.0, "y": 11.0, "w": 1.6, "d": 0.6}},
+      {"id": "O4", "kind": "staging", "capacity": 1, "footprint": {"x": 17.2, "y": 11.0, "w": 0.8, "d": 0.8}, "node": "N_O4"},
+      {"id": "B45", "kind": "rack", "capacity": 2, "footprint": {"x": 18.2, "y": 4.4, "w": 0.8, "d": 1.2}, "node": "N_B45"},
+      {"id": "O5", "kind": "staging", "capacity": 1, "footprint": {"x": 20.5, "y": 6.2, "w": 0.8, "d": 0.6}, "node": "N_S5"},
+      {"id": "B56", "kind": "rack", "capacity": 2, "footprint": {"x": 12.0, "y": 4.6, "w": 0.8, "d": 1.2}, "node": "N_B56"}
+    ],
+    "links": [
+      {"id": "L12", "from_station": "S1", "to_station": "S2", "mode": "conveyor", "buffer": "B12"},
+      {"id": "L23", "from_station": "S2", "to_station": "S3", "mode": "conveyor", "buffer": "B23"},
+      {"id": "L34", "from_station": "S3", "to_station": "S4", "mode": "conveyor", "buffer": "B34"},
+      {"id": "L45", "from_station": "S4", "to_station": "S5", "mode": "handler", "out_buffer": "O4", "in_buffer": "B45"},
+      {"id": "L56", "from_station": "S5", "to_station": "S6", "mode": "handler", "out_buffer": "O5", "in_buffer": "B56"}
+    ],
+    "transport": {
+      "conveyor_speed_m_per_min": 9.0,
+      "conveyor_pitch_m": 0.35,
+      "rack_slot_area_m2": 0.36,
+      "handler": {
+        "id": "H1", "name": "Material handler with cart",
+        "speed_m_per_min": 42.0, "pickup_min": 0.4, "drop_min": 0.4, "home_node": "N_O4"
+      }
+    },
+    "layout": {
+      "width_m": 24.0,
+      "depth_m": 16.0,
+      "clearance_m": 0.5,
+      "aisles": [{"x": 12.0, "y": 8.0, "w": 23.2, "d": 2.4}],
+      "keep_out": [
+        {"id": "K1", "name": "Electrical and compressor room", "rect": {"x": 21.3, "y": 12.8, "w": 4.6, "d": 5.6}},
+        {"id": "K2", "name": "Finished-goods shipping area", "rect": {"x": 3.2, "y": 3.0, "w": 5.6, "d": 5.2}}
+      ],
+      "nodes": [
+        {"id": "N_S1", "x": 3.0, "y": 8.0},
+        {"id": "N_S2", "x": 7.0, "y": 8.0},
+        {"id": "N_S6", "x": 10.0, "y": 8.0},
+        {"id": "N_S3", "x": 11.0, "y": 8.0},
+        {"id": "N_B56", "x": 12.0, "y": 8.0},
+        {"id": "N_S4", "x": 15.2, "y": 8.0},
+        {"id": "N_O4", "x": 17.2, "y": 8.0},
+        {"id": "N_B45", "x": 18.2, "y": 8.0},
+        {"id": "N_S5", "x": 20.5, "y": 8.0}
+      ],
+      "edges": [
+        ["N_S1", "N_S2"], ["N_S2", "N_S6"], ["N_S6", "N_S3"], ["N_S3", "N_B56"],
+        ["N_B56", "N_S4"], ["N_S4", "N_O4"], ["N_O4", "N_B45"], ["N_B45", "N_S5"]
+      ]
+    },
+    "economics": {
+      "contribution_per_unit_usd": 80.0,
+      "horizon_years": 3,
+      "discount_rate": 0.10,
+      "overproduction_sold": false,
+      "service_penalty_usd_per_unit_short": 0,
+      "capital_budget_usd": null
+    }
+  },
+  "actions": [
+    {
+      "id": "A0", "type": "do_nothing", "name": "No investment (baseline)",
+      "assumption": "Keep the line as it is.",
+      "capex_usd": 0, "opex_usd_per_year": 0, "lead_time_weeks": 0, "space_impact": "none"
+    },
+    {
+      "id": "A1", "type": "process_improvement", "name": "Standard work and fixture rework at S4",
+      "assumption": "Kaizen on S4: a revised work sequence and a quick-locate fixture cut every S4 task element's mean time by 8% and its variability by 15%. Practical ceiling for this kind of change: 15%.",
+      "station": "S4", "mean_reduction_pct": 8, "cv_reduction_pct": 15, "max_reduction_pct": 15,
+      "effect_range_pct": [4, 12],
+      "capex_usd": 9000, "opex_usd_per_year": 1500, "lead_time_weeks": 3, "space_impact": "none"
+    },
+    {
+      "id": "A2", "type": "robot_assist", "name": "Robot-assisted screw driving at S4",
+      "assumption": "A collaborative robot drives the 8 screws while the operator loads and checks. The fastening element's mean time falls 40% and its CV to 0.10. The robot cell adds its own fault mode, and its guarding enlarges the S4 footprint.",
+      "station": "S4", "component": "fasten", "component_reduction_pct": 40, "component_cv": 0.10,
+      "effect_range_pct": [25, 50],
+      "added_failure": {"id": "S4_robot", "name": "Robot cell fault", "mtbf_op_min": 480, "response_min": 5, "repair_mean_min": 18, "repair_cv": 0.7},
+      "station_footprint": {"x": 15.6, "y": 11.1, "w": 3.6, "d": 2.6},
+      "buffer_footprints": {"O4": {"x": 17.8, "y": 11.0, "w": 0.8, "d": 0.8}},
+      "node_moves": {"N_O4": {"x": 17.8, "y": 8.0}},
+      "capex_usd": 145000, "opex_usd_per_year": 11000, "lead_time_weeks": 14, "space_impact": "S4 footprint grows from 6.2 to 9.4 m2"
+    },
+    {
+      "id": "A3", "type": "parallel_server", "name": "Second electrical tester at S5",
+      "assumption": "A second identical tester runs in parallel, fed from the same inbound rack. Each tester has its own fixture-fault process. The existing test operator tends both.",
+      "station": "S5", "add_servers": 1,
+      "station_footprint": {"x": 20.5, "y": 4.4, "w": 5.0, "d": 2.6},
+      "buffer_footprints": {"B45": {"x": 17.4, "y": 4.4, "w": 0.8, "d": 1.2}},
+      "node_moves": {"N_B45": {"x": 17.4, "y": 8.0}},
+      "capex_usd": 98000, "opex_usd_per_year": 7000, "lead_time_weeks": 10, "space_impact": "S5 cell grows from 8.3 to 13.0 m2"
+    },
+    {
+      "id": "A4", "type": "buffer_capacity", "name": "Larger S5 inbound rack (B45: 2 to 5)",
+      "assumption": "A bigger floor rack in front of the tester holds up to 5 units, so S4 and S5 are less tightly coupled.",
+      "buffer": "B45", "new_capacity": 5,
+      "buffer_footprint": {"x": 17.9, "y": 4.4, "w": 1.4, "d": 1.4},
+      "capex_usd": 3500, "opex_usd_per_year": 0, "lead_time_weeks": 1, "space_impact": "B45 grows from 0.96 to 1.96 m2"
+    },
+    {
+      "id": "A5", "type": "layout", "name": "Relocate the S5 test cell next to S6",
+      "assumption": "Move the tester, its inbound rack and its outbound staging west, across the aisle from S4, to shorten the handler's trips.",
+      "station_moves": {"S5": {"x": 15.5, "y": 4.4, "w": 3.2, "d": 2.6}},
+      "buffer_footprints": {"B45": {"x": 17.6, "y": 4.4, "w": 0.8, "d": 1.2}, "O5": {"x": 15.5, "y": 6.2, "w": 0.8, "d": 0.6}},
+      "node_moves": {"N_S5": {"x": 15.5, "y": 8.0}, "N_B45": {"x": 17.6, "y": 8.0}},
+      "edges": [
+        ["N_S1", "N_S2"], ["N_S2", "N_S6"], ["N_S6", "N_S3"], ["N_S3", "N_B56"],
+        ["N_B56", "N_S4"], ["N_S4", "N_S5"], ["N_S5", "N_O4"], ["N_O4", "N_B45"]
+      ],
+      "capex_usd": 28000, "opex_usd_per_year": 0, "lead_time_weeks": 4, "space_impact": "S5 cell moves 5 m west; no added floor area"
+    }
+  ]
+}

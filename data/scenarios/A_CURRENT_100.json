@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "A_CURRENT_100",
+  "family": "A",
+  "title": "Current operations (demand 100)",
+  "question": "Is investment needed to improve reliability at current demand, or is no action rational?",
+  "synthetic": true,
+  "label": "SYNTHETIC demonstration case",
+  "base_project": "data/demo_factory.json",
+  "base_project_sha256": "434ec3a2d36749bf982a1ba73ee878d1c0bbef6df55b89659c4cd243522e9b86",
+  "overrides": {},
+  "run_plan": {
+    "seed": 42,
+    "replications": 30
+  },
+  "notes": [
+    "Identical to the archived demo project (results/reference/MANIFEST.json demo_project_hash).",
+    "Reference: mean 102.7 good units/shift, 26 of 30 shifts meet demand (seed 42)."
+  ]
+}

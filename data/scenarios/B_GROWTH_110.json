@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "B_GROWTH_110",
+  "family": "B",
+  "title": "Demand growth (demand 110)",
+  "question": "What changes can economically close the growth gap, and do they meet demand on enough shifts?",
+  "synthetic": true,
+  "label": "SYNTHETIC demonstration case; demand forecast is an assumption",
+  "base_project": "data/demo_factory.json",
+  "base_project_sha256": "434ec3a2d36749bf982a1ba73ee878d1c0bbef6df55b89659c4cd243522e9b86",
+  "overrides": {
+    "demand_units_per_shift": 110
+  },
+  "run_plan": {
+    "seed": 42,
+    "replications": 30
+  },
+  "notes": [
+    "Same physical line, release policy, shift and random streams as A; only the demand target changes.",
+    "Nominal mean gap 110 - 102.7 = 7.3 units/shift (arithmetic reference, not a prediction)."
+  ]
+}

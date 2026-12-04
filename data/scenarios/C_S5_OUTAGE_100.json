@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "C_S5_OUTAGE_100",
+  "family": "C",
+  "title": "S5 tester outage (demand 100)",
+  "question": "How does the plant recover service after a 60-minute test-equipment outage?",
+  "synthetic": true,
+  "label": "SYNTHETIC demonstration case; HYPOTHETICAL stress test, not a recorded failure",
+  "base_project": "data/demo_factory.json",
+  "base_project_sha256": "434ec3a2d36749bf982a1ba73ee878d1c0bbef6df55b89659c4cd243522e9b86",
+  "overrides": {
+    "outages": [
+      {
+        "id": "S5_OUTAGE",
+        "station": "S5",
+        "start_shift_min": 180,
+        "end_shift_min": 240,
+        "servers": [
+          1
+        ],
+        "label": "Hypothetical 60-minute S5 tester outage, shift minutes 180-240"
+      }
+    ]
+  },
+  "run_plan": {
+    "seed": 42,
+    "replications": 30
+  },
+  "notes": [
+    "A inputs plus one fixed outage window on the existing tester S5.1, shift minutes 180 to 240 (simulation minutes 300 to 360 after the 120-minute warm-up), in every simulated shift.",
+    "The outage hits the existing tester only. A second tester added by action A3 is separate equipment and keeps running (decision D15).",
+    "Regular S5 failures (S5_fix) still occur as in A; the window is added on top of them."
+  ]
+}

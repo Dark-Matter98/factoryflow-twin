@@ -1,0 +1,1207 @@
+{
+ "scenario_id": "C_S5_OUTAGE_100",
+ "family": "C",
+ "title": "S5 tester outage (demand 100)",
+ "label": "SYNTHETIC demonstration case; HYPOTHETICAL stress test, not a recorded failure",
+ "question": "How does the plant recover service after a 60-minute test-equipment outage?",
+ "project_hash": "114d043d6343de54",
+ "options_sha256": "6bbb9a82bdd35ac01cac66b9d0bf13fc756c9bbe2e30374f76984531b052d4a1",
+ "seed": 42,
+ "phys_reps": 30,
+ "service_target": 0.95,
+ "outage": [
+  {
+   "id": "S5_OUTAGE",
+   "station": "S5",
+   "start_shift_min": 180.0,
+   "end_shift_min": 240.0,
+   "servers": [
+    1
+   ],
+   "label": "Hypothetical 60-minute S5 tester outage, shift minutes 180-240"
+  }
+ ],
+ "immediate": {
+  "headline": "NO TESTED ACTION MEETS THE SERVICE TARGET for same-shift delivery",
+  "rows": [
+   {
+    "id": "A0",
+    "name": "No investment (baseline)",
+    "type": "do_nothing",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 0,
+    "immediate": true,
+    "assumption": "Keep the line as it is.",
+    "status": "feasible",
+    "changes": [],
+    "service": {
+     "demand": 100,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 89.53333333333333,
+      "lo": 88.37416246107567,
+      "hi": 90.69250420559099,
+      "sd": 3.1043166090454433,
+      "n": 30
+     },
+     "shifts_meeting_demand": 0,
+     "p_meet": 0.0,
+     "p_meet_ci95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "expected_shortfall": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "p90_shortfall": 14.100000000000001,
+     "max_shortfall": 16.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "sd": 0.0,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.6754591526666667,
+      "blocked": 0.3245408473333333,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.754138660148148,
+      "blocked": 0.2458613398518519,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.6998968980740742,
+      "blocked": 0.2622278727407407,
+      "starved": 0.0011609377037037033,
+      "down": 0.03671429148148148
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.8402934693333334,
+      "blocked": 0.13508915444444447,
+      "starved": 0.01364274703703704,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.7740068977037037,
+      "blocked": 0.0,
+      "starved": 0.041953946222222226,
+      "down": 0.1840391560740741
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.6817093194814816,
+      "blocked": 0.0,
+      "starved": 0.31829068051851844,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S5 -> S5",
+    "wip_avg": 17.63947233044445,
+    "flow_time_min": 85.5171849079869,
+    "handler_utilization": 0.3993279302962964,
+    "handler_m_per_unit": 17.13870852348851,
+    "goods": [
+     91.0,
+     93.0,
+     92.0,
+     86.0,
+     92.0,
+     88.0,
+     86.0,
+     86.0,
+     88.0,
+     90.0,
+     90.0,
+     88.0,
+     95.0,
+     84.0,
+     87.0,
+     87.0,
+     85.0,
+     96.0,
+     88.0,
+     92.0,
+     87.0,
+     94.0,
+     85.0,
+     91.0,
+     92.0,
+     90.0,
+     90.0,
+     91.0,
+     92.0,
+     90.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "incident": {
+     "same_shift_good": {
+      "mean": 89.53333333333333,
+      "lo": 88.37416246107567,
+      "hi": 90.69250420559099,
+      "sd": 3.1043166090454433,
+      "n": 30
+     },
+     "p_meet_same_shift": 0.0,
+     "shortfall_at_cutoff": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "late_units_recovered": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "sd": 0.0,
+      "n": 30
+     },
+     "backlog_after_response": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "p_backlog_cleared_by_response": 0.0,
+     "event_cost_usd": 0,
+     "contribution_kept_usd": 0.0,
+     "net_value_vs_no_action_usd": 0.0,
+     "baseline_shortfall_mean": 10.466666666666667
+    }
+   },
+   {
+    "id": "R30",
+    "name": "Same-day break relief on the disrupted shift",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 179.0,
+    "immediate": true,
+    "assumption": "Once the outage is known, relief operators run the line through the 30-minute break, before the shipping cutoff. One-off cost.",
+    "status": "feasible",
+    "changes": [
+     "relief crew runs the line through 30 min of the break (scheduled 450 -> 480 min)"
+    ],
+    "service": {
+     "demand": 100,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 96.36666666666666,
+      "lo": 95.20025973581215,
+      "hi": 97.53307359752117,
+      "sd": 3.123695129869081,
+      "n": 30
+     },
+     "shifts_meeting_demand": 3,
+     "p_meet": 0.1,
+     "p_meet_ci95": [
+      0.03459988847741868,
+      0.256210827331743
+     ],
+     "expected_shortfall": {
+      "mean": 3.8333333333333335,
+      "lo": 2.795164542401798,
+      "hi": 4.871502124264869,
+      "sd": 2.7802670838376775,
+      "n": 30
+     },
+     "p90_shortfall": 7.100000000000001,
+     "max_shortfall": 9.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 6.833333333333333,
+     "lo": 6.428026657132014,
+     "hi": 7.238640009534652,
+     "sd": 1.0854312136382618,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.6812486988888888,
+      "blocked": 0.31875130111111105,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.7596617755555556,
+      "blocked": 0.2403382244444444,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.7067613938194444,
+      "blocked": 0.2566284144444444,
+      "starved": 0.0010883790972222218,
+      "down": 0.03552181263888888
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.8479408884722223,
+      "blocked": 0.12766839881944445,
+      "starved": 0.013343518888888885,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.7831898197222223,
+      "blocked": 0.0,
+      "starved": 0.04157531506944445,
+      "down": 0.17523486520833334
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.688814057013889,
+      "blocked": 0.0,
+      "starved": 0.3111859429861111,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S5 -> S5",
+    "wip_avg": 17.64740666513889,
+    "flow_time_min": 84.93721548441233,
+    "handler_utilization": 0.4040649803472224,
+    "handler_m_per_unit": 17.187185639279747,
+    "goods": [
+     96.0,
+     99.0,
+     99.0,
+     91.0,
+     99.0,
+     95.0,
+     94.0,
+     93.0,
+     96.0,
+     97.0,
+     98.0,
+     97.0,
+     101.0,
+     91.0,
+     93.0,
+     93.0,
+     92.0,
+     103.0,
+     96.0,
+     99.0,
+     94.0,
+     102.0,
+     93.0,
+     95.0,
+     99.0,
+     96.0,
+     97.0,
+     99.0,
+     98.0,
+     96.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "incident": {
+     "same_shift_good": {
+      "mean": 96.36666666666666,
+      "lo": 95.20025973581215,
+      "hi": 97.53307359752117,
+      "sd": 3.123695129869081,
+      "n": 30
+     },
+     "p_meet_same_shift": 0.1,
+     "shortfall_at_cutoff": {
+      "mean": 3.8333333333333335,
+      "lo": 2.795164542401798,
+      "hi": 4.871502124264869,
+      "sd": 2.7802670838376775,
+      "n": 30
+     },
+     "late_units_recovered": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "sd": 0.0,
+      "n": 30
+     },
+     "backlog_after_response": {
+      "mean": 3.8333333333333335,
+      "lo": 2.795164542401798,
+      "hi": 4.871502124264869,
+      "sd": 2.7802670838376775,
+      "n": 30
+     },
+     "p_backlog_cleared_by_response": 0.1,
+     "event_cost_usd": 179.0,
+     "contribution_kept_usd": 530.6666666666667,
+     "net_value_vs_no_action_usd": 351.66666666666674,
+     "baseline_shortfall_mean": 10.466666666666667
+    }
+   },
+   {
+    "id": "R60",
+    "name": "60 minutes of overtime after the cutoff",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 358.0,
+    "immediate": true,
+    "assumption": "The crew stays 60 minutes after the shift. The truck has left, so these units ship next day (late).",
+    "status": "feasible",
+    "changes": [
+     "+60 min production after the shipping cutoff (late shipment)"
+    ],
+    "service": {
+     "demand": 100,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 89.53333333333333,
+      "lo": 88.37416246107567,
+      "hi": 90.69250420559099,
+      "sd": 3.1043166090454433,
+      "n": 30
+     },
+     "shifts_meeting_demand": 0,
+     "p_meet": 0.0,
+     "p_meet_ci95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "expected_shortfall": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "p90_shortfall": 14.100000000000001,
+     "max_shortfall": 16.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "sd": 0.0,
+     "n": 30
+    },
+    "good_units_after_cutoff": {
+     "mean": 14.033333333333333,
+     "lo": 13.548120004232976,
+     "hi": 14.51854666243369,
+     "sd": 1.2994251602637363,
+     "n": 30
+    },
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.6754591526666667,
+      "blocked": 0.3245408473333333,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.754138660148148,
+      "blocked": 0.2458613398518519,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.6998968980740742,
+      "blocked": 0.2622278727407407,
+      "starved": 0.0011609377037037033,
+      "down": 0.03671429148148148
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.8402934693333334,
+      "blocked": 0.13508915444444447,
+      "starved": 0.01364274703703704,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.7740068977037037,
+      "blocked": 0.0,
+      "starved": 0.041953946222222226,
+      "down": 0.1840391560740741
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.6817093194814816,
+      "blocked": 0.0,
+      "starved": 0.31829068051851844,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S5 -> S5",
+    "wip_avg": 17.63947233044445,
+    "flow_time_min": 85.5171849079869,
+    "handler_utilization": 0.3993279302962964,
+    "handler_m_per_unit": 17.13870852348851,
+    "goods": [
+     91.0,
+     93.0,
+     92.0,
+     86.0,
+     92.0,
+     88.0,
+     86.0,
+     86.0,
+     88.0,
+     90.0,
+     90.0,
+     88.0,
+     95.0,
+     84.0,
+     87.0,
+     87.0,
+     85.0,
+     96.0,
+     88.0,
+     92.0,
+     87.0,
+     94.0,
+     85.0,
+     91.0,
+     92.0,
+     90.0,
+     90.0,
+     91.0,
+     92.0,
+     90.0
+    ],
+    "late_goods": [
+     11.0,
+     12.0,
+     14.0,
+     12.0,
+     14.0,
+     14.0,
+     16.0,
+     15.0,
+     15.0,
+     15.0,
+     16.0,
+     15.0,
+     13.0,
+     15.0,
+     13.0,
+     14.0,
+     15.0,
+     13.0,
+     16.0,
+     14.0,
+     14.0,
+     15.0,
+     15.0,
+     12.0,
+     15.0,
+     13.0,
+     13.0,
+     15.0,
+     14.0,
+     13.0
+    ],
+    "incident": {
+     "same_shift_good": {
+      "mean": 89.53333333333333,
+      "lo": 88.37416246107567,
+      "hi": 90.69250420559099,
+      "sd": 3.1043166090454433,
+      "n": 30
+     },
+     "p_meet_same_shift": 0.0,
+     "shortfall_at_cutoff": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "late_units_recovered": {
+      "mean": 10.366666666666667,
+      "lo": 9.250820346590924,
+      "hi": 11.48251298674241,
+      "sd": 2.9882913274095726,
+      "n": 30
+     },
+     "backlog_after_response": {
+      "mean": 0.1,
+      "lo": -0.050325058359458275,
+      "hi": 0.2503250583594583,
+      "sd": 0.4025778999364487,
+      "n": 30
+     },
+     "p_backlog_cleared_by_response": 0.9333333333333333,
+     "event_cost_usd": 358.0,
+     "contribution_kept_usd": 829.3333333333334,
+     "net_value_vs_no_action_usd": 471.33333333333337,
+     "baseline_shortfall_mean": 10.466666666666667
+    }
+   },
+   {
+    "id": "R90",
+    "name": "90 minutes of overtime after the cutoff",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 537.0,
+    "immediate": true,
+    "assumption": "As R60 but 90 minutes, the most the crew can stay.",
+    "status": "feasible",
+    "changes": [
+     "+90 min production after the shipping cutoff (late shipment)"
+    ],
+    "service": {
+     "demand": 100,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 89.53333333333333,
+      "lo": 88.37416246107567,
+      "hi": 90.69250420559099,
+      "sd": 3.1043166090454433,
+      "n": 30
+     },
+     "shifts_meeting_demand": 0,
+     "p_meet": 0.0,
+     "p_meet_ci95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "expected_shortfall": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "p90_shortfall": 14.100000000000001,
+     "max_shortfall": 16.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "sd": 0.0,
+     "n": 30
+    },
+    "good_units_after_cutoff": {
+     "mean": 21.066666666666666,
+     "lo": 20.52127209543128,
+     "hi": 21.612061237902054,
+     "sd": 1.4605934866804429,
+     "n": 30
+    },
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.6754591526666667,
+      "blocked": 0.3245408473333333,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.754138660148148,
+      "blocked": 0.2458613398518519,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.6998968980740742,
+      "blocked": 0.2622278727407407,
+      "starved": 0.0011609377037037033,
+      "down": 0.03671429148148148
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.8402934693333334,
+      "blocked": 0.13508915444444447,
+      "starved": 0.01364274703703704,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.7740068977037037,
+      "blocked": 0.0,
+      "starved": 0.041953946222222226,
+      "down": 0.1840391560740741
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.6817093194814816,
+      "blocked": 0.0,
+      "starved": 0.31829068051851844,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S5 -> S5",
+    "wip_avg": 17.63947233044445,
+    "flow_time_min": 85.5171849079869,
+    "handler_utilization": 0.3993279302962964,
+    "handler_m_per_unit": 17.13870852348851,
+    "goods": [
+     91.0,
+     93.0,
+     92.0,
+     86.0,
+     92.0,
+     88.0,
+     86.0,
+     86.0,
+     88.0,
+     90.0,
+     90.0,
+     88.0,
+     95.0,
+     84.0,
+     87.0,
+     87.0,
+     85.0,
+     96.0,
+     88.0,
+     92.0,
+     87.0,
+     94.0,
+     85.0,
+     91.0,
+     92.0,
+     90.0,
+     90.0,
+     91.0,
+     92.0,
+     90.0
+    ],
+    "late_goods": [
+     19.0,
+     19.0,
+     19.0,
+     20.0,
+     21.0,
+     22.0,
+     23.0,
+     20.0,
+     21.0,
+     22.0,
+     23.0,
+     23.0,
+     20.0,
+     23.0,
+     21.0,
+     21.0,
+     23.0,
+     21.0,
+     20.0,
+     19.0,
+     20.0,
+     23.0,
+     23.0,
+     19.0,
+     22.0,
+     20.0,
+     20.0,
+     23.0,
+     21.0,
+     21.0
+    ],
+    "incident": {
+     "same_shift_good": {
+      "mean": 89.53333333333333,
+      "lo": 88.37416246107567,
+      "hi": 90.69250420559099,
+      "sd": 3.1043166090454433,
+      "n": 30
+     },
+     "p_meet_same_shift": 0.0,
+     "shortfall_at_cutoff": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "late_units_recovered": {
+      "mean": 10.466666666666667,
+      "lo": 9.307495794409002,
+      "hi": 11.625837538924332,
+      "sd": 3.1043166090454437,
+      "n": 30
+     },
+     "backlog_after_response": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "sd": 0.0,
+      "n": 30
+     },
+     "p_backlog_cleared_by_response": 1.0,
+     "event_cost_usd": 537.0,
+     "contribution_kept_usd": 837.3333333333334,
+     "net_value_vs_no_action_usd": 300.33333333333337,
+     "baseline_shortfall_mean": 10.466666666666667
+    }
+   },
+   {
+    "id": "K6",
+    "name": "Same-day break relief + 90 minutes after the cutoff",
+    "type": "combination",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 716.0,
+    "immediate": true,
+    "assumption": "Both immediate levers on the disrupted shift.",
+    "status": "feasible",
+    "changes": [
+     "[R30] relief crew runs the line through 30 min of the break (scheduled 450 -> 480 min)",
+     "[R90] +90 min production after the shipping cutoff (late shipment)"
+    ],
+    "service": {
+     "demand": 100,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 96.36666666666666,
+      "lo": 95.20025973581215,
+      "hi": 97.53307359752117,
+      "sd": 3.123695129869081,
+      "n": 30
+     },
+     "shifts_meeting_demand": 3,
+     "p_meet": 0.1,
+     "p_meet_ci95": [
+      0.03459988847741868,
+      0.256210827331743
+     ],
+     "expected_shortfall": {
+      "mean": 3.8333333333333335,
+      "lo": 2.795164542401798,
+      "hi": 4.871502124264869,
+      "sd": 2.7802670838376775,
+      "n": 30
+     },
+     "p90_shortfall": 7.100000000000001,
+     "max_shortfall": 9.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 6.833333333333333,
+     "lo": 6.428026657132014,
+     "hi": 7.238640009534652,
+     "sd": 1.0854312136382618,
+     "n": 30
+    },
+    "good_units_after_cutoff": {
+     "mean": 21.033333333333335,
+     "lo": 20.417157934087946,
+     "hi": 21.649508732578724,
+     "sd": 1.6501480254047292,
+     "n": 30
+    },
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.6812486988888888,
+      "blocked": 0.31875130111111105,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.7596617755555556,
+      "blocked": 0.2403382244444444,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.7067613938194444,
+      "blocked": 0.2566284144444444,
+      "starved": 0.0010883790972222218,
+      "down": 0.03552181263888888
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.8479408884722223,
+      "blocked": 0.12766839881944445,
+      "starved": 0.013343518888888885,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.7831898197222223,
+      "blocked": 0.0,
+      "starved": 0.04157531506944445,
+      "down": 0.17523486520833334
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.688814057013889,
+      "blocked": 0.0,
+      "starved": 0.3111859429861111,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S5 -> S5",
+    "wip_avg": 17.64740666513889,
+    "flow_time_min": 84.93721548441233,
+    "handler_utilization": 0.4040649803472224,
+    "handler_m_per_unit": 17.187185639279747,
+    "goods": [
+     96.0,
+     99.0,
+     99.0,
+     91.0,
+     99.0,
+     95.0,
+     94.0,
+     93.0,
+     96.0,
+     97.0,
+     98.0,
+     97.0,
+     101.0,
+     91.0,
+     93.0,
+     93.0,
+     92.0,
+     103.0,
+     96.0,
+     99.0,
+     94.0,
+     102.0,
+     93.0,
+     95.0,
+     99.0,
+     96.0,
+     97.0,
+     99.0,
+     98.0,
+     96.0
+    ],
+    "late_goods": [
+     21.0,
+     21.0,
+     20.0,
+     23.0,
+     18.0,
+     23.0,
+     22.0,
+     18.0,
+     19.0,
+     22.0,
+     22.0,
+     21.0,
+     21.0,
+     23.0,
+     21.0,
+     21.0,
+     22.0,
+     21.0,
+     20.0,
+     16.0,
+     20.0,
+     21.0,
+     22.0,
+     22.0,
+     23.0,
+     21.0,
+     20.0,
+     22.0,
+     22.0,
+     23.0
+    ],
+    "incident": {
+     "same_shift_good": {
+      "mean": 96.36666666666666,
+      "lo": 95.20025973581215,
+      "hi": 97.53307359752117,
+      "sd": 3.123695129869081,
+      "n": 30
+     },
+     "p_meet_same_shift": 0.1,
+     "shortfall_at_cutoff": {
+      "mean": 3.8333333333333335,
+      "lo": 2.795164542401798,
+      "hi": 4.871502124264869,
+      "sd": 2.7802670838376775,
+      "n": 30
+     },
+     "late_units_recovered": {
+      "mean": 3.8333333333333335,
+      "lo": 2.795164542401798,
+      "hi": 4.871502124264869,
+      "sd": 2.7802670838376775,
+      "n": 30
+     },
+     "backlog_after_response": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "sd": 0.0,
+      "n": 30
+     },
+     "p_backlog_cleared_by_response": 1.0,
+     "event_cost_usd": 716.0,
+     "contribution_kept_usd": 837.3333333333334,
+     "net_value_vs_no_action_usd": 121.33333333333337,
+     "baseline_shortfall_mean": 10.466666666666667
+    }
+   }
+  ],
+  "best_net_value": "R60",
+  "least_cost_backlog_clearance": "R90",
+  "rule": "an immediate response needs no CAPEX and no lead time"
+ },
+ "backlog_trajectory": {
+  "no_action": {
+   "shifts": 8,
+   "good_per_shift_mean": [
+    89.53333333333333,
+    102.6,
+    100.8,
+    101.4,
+    101.36666666666666,
+    101.6,
+    101.3,
+    100.4
+   ],
+   "backlog_mean": [
+    10.466666666666667,
+    7.866666666666666,
+    7.233333333333333,
+    6.333333333333333,
+    5.566666666666666,
+    4.633333333333334,
+    4.366666666666666,
+    5.0
+   ],
+   "p_backlog_cleared": [
+    0.0,
+    0.06666666666666667,
+    0.16666666666666666,
+    0.13333333333333333,
+    0.23333333333333334,
+    0.36666666666666664,
+    0.3,
+    0.26666666666666666
+   ],
+   "note": "continuous multi-shift run; the outage (if any) is in shift 1 only"
+  }
+ },
+ "preventive": {
+  "rows": [
+   {
+    "id": "A0",
+    "name": "No investment (baseline)",
+    "type": "do_nothing",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "status": "feasible",
+    "immediate": true,
+    "assumption": "Keep the line as it is.",
+    "usable_on_disrupted_shift": true
+   },
+   {
+    "id": "A3",
+    "name": "Second electrical tester at S5",
+    "type": "parallel_server",
+    "capex_usd": 98000.0,
+    "opex_usd_per_year": 7000.0,
+    "lead_time_weeks": 10.0,
+    "status": "feasible",
+    "immediate": false,
+    "assumption": "A second identical tester runs in parallel, fed from the same inbound rack. Each tester has its own fixture-fault process. The existing test operator tends both.",
+    "usable_on_disrupted_shift": false,
+    "units_saved_per_outage_shift": 10.366666666666667,
+    "units_gained_per_normal_shift": 0.16666666666666666,
+    "p_meet_outage_shift": 0.9333333333333333,
+    "p_meet_normal_shift": 0.9333333333333333,
+    "npv_at_assumed_frequency": -98930.97613130671,
+    "assumed_outages_per_year": 4.0,
+    "break_even_outages_per_year": 56.43838025148817,
+    "changes": [
+     "S5 servers 1 -> 2",
+     "S5 footprint 5.0 x 2.6 m",
+     "B45 footprint moved/resized",
+     "route node N_B45 moved to (17.4, 8.0)"
+    ]
+   },
+   {
+    "id": "A6",
+    "name": "S5 preventive maintenance programme",
+    "type": "reliability",
+    "capex_usd": 4000.0,
+    "opex_usd_per_year": 9000.0,
+    "lead_time_weeks": 4.0,
+    "status": "feasible",
+    "immediate": false,
+    "assumption": "Monthly PM of the tester fixtures and contacts: S5_fix failures 1.6x less frequent (MTBF 150 -> 240 busy min) and repairs 15% shorter. Engineering judgement.",
+    "usable_on_disrupted_shift": false,
+    "units_saved_per_outage_shift": 2.433333333333333,
+    "units_gained_per_normal_shift": 0.2,
+    "p_meet_outage_shift": 0.0,
+    "p_meet_normal_shift": 0.9666666666666667,
+    "npv_at_assumed_frequency": -14357.316072357393,
+    "assumed_outages_per_year": 4.0,
+    "break_even_outages_per_year": 37.248120944773994,
+    "changes": [
+     "S5_fix: MTBF x1.6, repair x0.85, response x1"
+    ]
+   },
+   {
+    "id": "A7",
+    "name": "S5 spare-module kit and on-call test specialist",
+    "type": "reliability",
+    "capex_usd": 12000.0,
+    "opex_usd_per_year": 6000.0,
+    "lead_time_weeks": 3.0,
+    "status": "feasible",
+    "immediate": false,
+    "assumption": "Spare tester modules on site and a specialist on call: S5_fix response halved and repairs 40% shorter; a future 60-minute outage of this kind is cut to 25 minutes. Does not prevent outages and cannot shorten one that already started before the kit exists.",
+    "usable_on_disrupted_shift": false,
+    "units_saved_per_outage_shift": 9.466666666666667,
+    "units_gained_per_normal_shift": 0.2,
+    "p_meet_outage_shift": 0.6,
+    "p_meet_normal_shift": 0.9666666666666667,
+    "npv_at_assumed_frequency": -9649.988248665935,
+    "assumed_outages_per_year": 4.0,
+    "break_even_outages_per_year": 9.347127319214128,
+    "changes": [
+     "S5_fix: MTBF x1, repair x0.6, response x0.5",
+     "outage S5_OUTAGE shortened to 25 min (repair readiness)"
+    ]
+   }
+  ],
+  "assumed_outages_per_year": 4.0,
+  "note": "Assumed frequency of 60-minute S5 tester outages, used only to value prevention investments in C. Not observed; the break-even frequency is reported instead of relying on it.",
+  "rule": "valued over the horizon from regular-shift and outage-shift effects; none can rescue the shift that is already disrupted"
+ },
+ "late_delivery_accepted": true,
+ "git_commit": "b60163bcd9ca2407562c753d4f904c27c2e315e3",
+ "runtime_s": 4.8
+}

@@ -1,0 +1,169 @@
+{
+ "scenario_id": "A_CURRENT_100",
+ "family": "A",
+ "title": "Current operations (demand 100)",
+ "label": "SYNTHETIC demonstration case",
+ "project_hash": "519f0f399b9dce88",
+ "seed": 42,
+ "replications": 30,
+ "demand": 100,
+ "outages": [],
+ "action": "none (configured parameters)",
+ "service": {
+  "demand": 100,
+  "n_shifts": 30,
+  "good_units": {
+   "mean": 102.7,
+   "lo": 101.55578859364805,
+   "hi": 103.84421140635196,
+   "sd": 3.064254423577421,
+   "n": 30
+  },
+  "shifts_meeting_demand": 26,
+  "p_meet": 0.8666666666666667,
+  "p_meet_ci95": [
+   0.7031867316460598,
+   0.9469034455288754
+  ],
+  "expected_shortfall": {
+   "mean": 0.26666666666666666,
+   "lo": -0.009534368007787342,
+   "hi": 0.5428677013411207,
+   "sd": 0.7396799556440673,
+   "n": 30
+  },
+  "p90_shortfall": 1.1000000000000014,
+  "max_shortfall": 3.0,
+  "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+ },
+ "good_units_per_replication": [
+  100,
+  104,
+  106,
+  98,
+  105,
+  102,
+  100,
+  101,
+  101,
+  105,
+  104,
+  103,
+  107,
+  97,
+  98,
+  100,
+  99,
+  108,
+  104,
+  105,
+  101,
+  107,
+  100,
+  101,
+  107,
+  101,
+  103,
+  106,
+  106,
+  102
+ ],
+ "stations_mean_state_fractions": [
+  {
+   "station": "S1",
+   "busy": 0.7714990051851853,
+   "blocked": 0.22850099481481473,
+   "starved": 0.0,
+   "failed": 0.0,
+   "repairing": 0.0
+  },
+  {
+   "station": "S2",
+   "busy": 0.8605893628148149,
+   "blocked": 0.1394106371851853,
+   "starved": 0.0,
+   "failed": 0.0,
+   "repairing": 0.0
+  },
+  {
+   "station": "S3",
+   "busy": 0.8015997419259258,
+   "blocked": 0.1586145257777778,
+   "starved": 0.0011609377037037033,
+   "failed": 0.008888888888888889,
+   "repairing": 0.02973590570370371
+  },
+  {
+   "station": "S4",
+   "busy": 0.961687013037037,
+   "blocked": 0.01709447199999999,
+   "starved": 0.01420816948148148,
+   "failed": 0.0,
+   "repairing": 0.0
+  },
+  {
+   "station": "S5",
+   "busy": 0.8891035374074074,
+   "blocked": 0.0,
+   "starved": 0.05551933933333339,
+   "failed": 0.014222222222222218,
+   "repairing": 0.04115490103703705
+  },
+  {
+   "station": "S6",
+   "busy": 0.7821651639999999,
+   "blocked": 0.0,
+   "starved": 0.21783483600000014,
+   "failed": 0.0,
+   "repairing": 0.0
+  }
+ ],
+ "trace_rep0": {
+  "sha256": "f41dc8d9eeddcf5d70877093ec7c0a287538963da68c104a066f682d8c3b8f6b",
+  "events": 8041,
+  "checks": [
+   {
+    "check": "monotone_time",
+    "passed": true,
+    "detail": "8041 events; 0 out of order"
+   },
+   {
+    "check": "material_conservation",
+    "passed": true,
+    "detail": "released 140 = finished 121 + in system 19 at every time boundary"
+   },
+   {
+    "check": "single_location",
+    "passed": true,
+    "detail": "every part is in exactly one place and moves from where it is"
+   },
+   {
+    "check": "buffer_capacity",
+    "passed": true,
+    "detail": "no buffer exceeds capacity (contents + in transit)"
+   },
+   {
+    "check": "server_capacity",
+    "passed": true,
+    "detail": "no server holds or processes more than one part"
+   },
+   {
+    "check": "routing_order",
+    "passed": true,
+    "detail": "121 finished parts visited S1..S6 in order"
+   },
+   {
+    "check": "failure_timing",
+    "passed": true,
+    "detail": "failure, repair start and repair end are ordered"
+   },
+   {
+    "check": "kpi_reconciliation",
+    "passed": true,
+    "detail": "good units 100 = model counter 100; state fractions sum to 1 at every station"
+   }
+  ]
+ },
+ "trace_checks_failed": [],
+ "trace_checks_passed_all_reps": true
+}

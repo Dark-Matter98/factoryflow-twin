@@ -1,0 +1,17 @@
+{
+  "shift_id": "sample-bay04-001",
+  "source": "FactoryFlow synthetic event example",
+  "source_kind": "synthetic",
+  "start": "2026-12-01T08:00:00-06:00",
+  "end": "2026-12-01T08:30:00-06:00",
+  "complete": true,
+  "events": [
+    {"part_id": "A101", "event_type": "s4_complete", "timestamp": "2026-12-01T08:01:00-06:00"},
+    {"part_id": "A102", "event_type": "s4_complete", "timestamp": "2026-12-01T08:03:00-06:00"},
+    {"part_id": "A099", "event_type": "bay04_ship", "timestamp": "2026-12-01T08:04:00-06:00"},
+    {"part_id": "A103", "event_type": "s4_complete", "timestamp": "2026-12-01T08:06:00-06:00"},
+    {"part_id": "A101", "event_type": "bay04_ship", "timestamp": "2026-12-01T08:12:00-06:00"},
+    {"part_id": "A102", "event_type": "bay04_ship", "timestamp": "2026-12-01T08:18:00-06:00"},
+    {"part_id": "A104", "event_type": "s4_complete", "timestamp": "2026-12-01T08:29:00-06:00"}
+  ]
+}

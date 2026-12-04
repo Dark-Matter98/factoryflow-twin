@@ -1,0 +1,37 @@
+{
+  "template_id": "eight_station",
+  "title": "8-station line",
+  "provenance": "SYNTHETIC line-builder template. Every number is an illustrative assumption, not plant data.",
+  "spec": {
+    "name": "8-station control cabinet line",
+    "description": "Eight-station fabrication and assembly line in a U-shaped layout (synthetic template).",
+    "synthetic": true,
+    "shape": "auto",
+    "stations": [
+      {"name": "Panel cutting", "process": "cutting", "cycle_mean_min": 3.9, "cycle_cv": 0.1, "machines": 1},
+      {"name": "Press brake bending", "process": "press", "cycle_mean_min": 4.2, "cycle_cv": 0.12, "machines": 1,
+       "failures": [{"name": "Hydraulic fault", "mtbf_min": 400, "mttr_min": 20, "response_min": 4}]},
+      {"name": "Robot welding", "process": "welding", "cycle_mean_min": 7.6, "cycle_cv": 0.08, "machines": 2,
+       "failures": [{"name": "Torch or wire feed fault", "mtbf_min": 200, "mttr_min": 12, "response_min": 3}]},
+      {"name": "Grinding and deburr", "process": "finishing", "cycle_mean_min": 3.7, "cycle_cv": 0.2, "machines": 1},
+      {"name": "Wiring", "process": "assembly", "cycle_mean_min": 4.0, "cycle_cv": 0.3, "machines": 1},
+      {"name": "Final assembly", "process": "assembly", "cycle_mean_min": 4.4, "cycle_cv": 0.2, "machines": 1},
+      {"name": "Electrical test", "process": "test", "cycle_mean_min": 3.5, "cycle_cv": 0.08, "machines": 1,
+       "failures": [{"name": "Tester fault", "mtbf_min": 180, "mttr_min": 8, "response_min": 2}]},
+      {"name": "Packing", "process": "pack", "cycle_mean_min": 3.0, "cycle_cv": 0.15, "machines": 1}
+    ],
+    "gaps": [
+      {"buffer": 4, "transfer": "conveyor"},
+      {"buffer": 3, "transfer": "conveyor"},
+      {"buffer": 3, "transfer": "handler"},
+      {"buffer": 4, "transfer": "conveyor"},
+      {"buffer": 3, "transfer": "conveyor"},
+      {"buffer": 2, "transfer": "handler"},
+      {"buffer": 3, "transfer": "conveyor"}
+    ],
+    "demand_units_per_shift": 95,
+    "shift_minutes": 450,
+    "planned_break_min": 30,
+    "warmup_min": 120
+  }
+}

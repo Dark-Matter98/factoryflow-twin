@@ -1,0 +1,4 @@
+window_id,source_kind,start,end,complete,source,asset_id,event_id,timestamp,kind,value,unit
+forming-line-demo-01,synthetic,2026-12-01T08:00:00-06:00,2026-12-01T08:20:00-06:00,false,Press historian,Hydraulic press 2,cycle-01,2026-12-01T08:03:00-06:00,cycle_duration,180,s
+forming-line-demo-01,synthetic,2026-12-01T08:00:00-06:00,2026-12-01T08:20:00-06:00,false,Press historian,Hydraulic press 2,cycle-02,2026-12-01T08:07:00-06:00,cycle_duration,4,min
+forming-line-demo-01,synthetic,2026-12-01T08:00:00-06:00,2026-12-01T08:20:00-06:00,false,Press historian,Hydraulic press 2,cycle-03,2026-12-01T08:12:00-06:00,cycle_duration,300,s

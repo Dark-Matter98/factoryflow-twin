@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "label": "SYNTHETIC management options and assumptions. Every cost, effect and limit is an illustrative engineering assumption, not data from a real plant.",
+  "assumptions": {
+    "service_target": 0.95,
+    "service_target_label": "management assumption: minimum share of shifts that meet demand",
+    "planned_overtime_max_min_per_shift": 60,
+    "reactive_overtime_max_min_per_shift": 90,
+    "overtime_crew": "7 people (6 station operators and 1 material handler) at $48/crew-hour premium-loaded, plus $22/h energy",
+    "late_delivery_accepted": true,
+    "late_delivery_note": "Units made after the shipping cutoff ship next day as backlog recovery. Whether the customer accepts late units is a commercial assumption; same-shift attainment never counts them.",
+    "c_outage_events_per_year": 4,
+    "c_outage_events_note": "Assumed frequency of 60-minute S5 tester outages, used only to value prevention investments in C. Not observed; the break-even frequency is reported instead of relying on it.",
+    "materiality_usd": 5000,
+    "materiality_note": "Practical-materiality rule for ties: two options whose expected NPVs differ by less than this amount, or whose paired difference interval contains 0, are reported as effectively tied."
+  },
+  "actions": [
+    {
+      "id": "A6",
+      "type": "reliability",
+      "name": "S5 preventive maintenance programme",
+      "assumption": "Monthly PM of the tester fixtures and contacts: S5_fix failures 1.6x less frequent (MTBF 150 -> 240 busy min) and repairs 15% shorter. Engineering judgement.",
+      "station": "S5",
+      "failure_mode": "S5_fix",
+      "mtbf_factor": 1.6,
+      "repair_factor": 0.85,
+      "capex_usd": 4000,
+      "opex_usd_per_year": 9000,
+      "lead_time_weeks": 4,
+      "space_impact": "none"
+    },
+    {
+      "id": "A7",
+      "type": "reliability",
+      "name": "S5 spare-module kit and on-call test specialist",
+      "assumption": "Spare tester modules on site and a specialist on call: S5_fix response halved and repairs 40% shorter; a future 60-minute outage of this kind is cut to 25 minutes. Does not prevent outages and cannot shorten one that already started before the kit exists.",
+      "station": "S5",
+      "failure_mode": "S5_fix",
+      "repair_factor": 0.6,
+      "response_factor": 0.5,
+      "outage_max_min": 25,
+      "capex_usd": 12000,
+      "opex_usd_per_year": 6000,
+      "lead_time_weeks": 3,
+      "space_impact": "1 spares cabinet off the line"
+    },
+    {
+      "id": "OT30",
+      "type": "overtime",
+      "name": "Break relief: run the line through the 30-minute break",
+      "assumption": "Relief operators keep every station running through the planned break, every shift, before the shipping cutoff.",
+      "extra_min": 30,
+      "timing": "before_cutoff",
+      "source": "break_relief",
+      "use": "every_shift",
+      "max_available_min": 60,
+      "crew_size": 7,
+      "premium_usd_per_crew_hour": 48.0,
+      "energy_usd_per_hour": 22.0,
+      "shifts_per_year": 250,
+      "capex_usd": 0,
+      "lead_time_weeks": 0
+    },
+    {
+      "id": "OT60",
+      "type": "overtime",
+      "name": "Planned 60-minute shift extension",
+      "assumption": "Every shift works 60 planned minutes longer before the shipping cutoff (the cutoff moves with the plan).",
+      "extra_min": 60,
+      "timing": "before_cutoff",
+      "source": "extend_shift",
+      "use": "every_shift",
+      "max_available_min": 60,
+      "crew_size": 7,
+      "premium_usd_per_crew_hour": 48.0,
+      "energy_usd_per_hour": 22.0,
+      "shifts_per_year": 250,
+      "capex_usd": 0,
+      "lead_time_weeks": 0
+    },
+    {
+      "id": "OT90",
+      "type": "overtime",
+      "name": "Planned 90-minute shift extension",
+      "assumption": "As OT60 but 90 minutes. Labour policy allows at most 60 planned minutes per shift.",
+      "extra_min": 90,
+      "timing": "before_cutoff",
+      "source": "extend_shift",
+      "use": "every_shift",
+      "max_available_min": 60,
+      "crew_size": 7,
+      "premium_usd_per_crew_hour": 48.0,
+      "energy_usd_per_hour": 22.0,
+      "shifts_per_year": 250,
+      "capex_usd": 0,
+      "lead_time_weeks": 0
+    },
+    {
+      "id": "R30",
+      "type": "overtime",
+      "name": "Same-day break relief on the disrupted shift",
+      "assumption": "Once the outage is known, relief operators run the line through the 30-minute break, before the shipping cutoff. One-off cost.",
+      "extra_min": 30,
+      "timing": "before_cutoff",
+      "source": "break_relief",
+      "use": "per_event",
+      "max_available_min": 90,
+      "crew_size": 7,
+      "premium_usd_per_crew_hour": 48.0,
+      "energy_usd_per_hour": 22.0,
+      "shifts_per_year": 250,
+      "capex_usd": 0,
+      "lead_time_weeks": 0
+    },
+    {
+      "id": "R60",
+      "type": "overtime",
+      "name": "60 minutes of overtime after the cutoff",
+      "assumption": "The crew stays 60 minutes after the shift. The truck has left, so these units ship next day (late).",
+      "extra_min": 60,
+      "timing": "after_cutoff",
+      "use": "per_event",
+      "max_available_min": 90,
+      "crew_size": 7,
+      "premium_usd_per_crew_hour": 48.0,
+      "energy_usd_per_hour": 22.0,
+      "shifts_per_year": 250,
+      "capex_usd": 0,
+      "lead_time_weeks": 0
+    },
+    {
+      "id": "R90",
+      "type": "overtime",
+      "name": "90 minutes of overtime after the cutoff",
+      "assumption": "As R60 but 90 minutes, the most the crew can stay.",
+      "extra_min": 90,
+      "timing": "after_cutoff",
+      "use": "per_event",
+      "max_available_min": 90,
+      "crew_size": 7,
+      "premium_usd_per_crew_hour": 48.0,
+      "energy_usd_per_hour": 22.0,
+      "shifts_per_year": 250,
+      "capex_usd": 0,
+      "lead_time_weeks": 0
+    }
+  ],
+  "combinations": [
+    {
+      "id": "K1",
+      "members": [
+        "A1",
+        "A4"
+      ],
+      "name": "S4 standard work + larger S5 rack",
+      "rationale": "A1 raises the S4 rate; A4 then absorbs the S5 failures that A1 exposes when the constraint moves to S5."
+    },
+    {
+      "id": "K2",
+      "members": [
+        "A1",
+        "OT60"
+      ],
+      "name": "S4 standard work + planned 60-minute extension",
+      "rationale": "A rate gain plus more production time; no capital beyond A1."
+    },
+    {
+      "id": "K3",
+      "members": [
+        "A1",
+        "A3"
+      ],
+      "name": "S4 standard work + second S5 tester",
+      "rationale": "Lifts S4 and adds parallel S5 capacity so the constraint cannot simply move to S5."
+    },
+    {
+      "id": "K4",
+      "members": [
+        "A1",
+        "OT30"
+      ],
+      "name": "S4 standard work + break relief",
+      "rationale": "A rate gain plus 30 more productive minutes before the cutoff."
+    },
+    {
+      "id": "K5",
+      "members": [
+        "A2",
+        "A3"
+      ],
+      "name": "S4 robot assist + second S5 tester",
+      "rationale": "The largest physical capacity step in the library: S4 and S5 both lifted."
+    },
+    {
+      "id": "K6",
+      "members": [
+        "R30",
+        "R90"
+      ],
+      "name": "Same-day break relief + 90 minutes after the cutoff",
+      "rationale": "Both immediate levers on the disrupted shift."
+    }
+  ],
+  "families": {
+    "A": {
+      "candidates": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ]
+    },
+    "B": {
+      "candidates": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "OT30",
+        "OT60",
+        "OT90"
+      ],
+      "combinations": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5"
+      ],
+      "combinations_rule": "evaluated only when no single action meets the service target"
+    },
+    "C": {
+      "immediate": [
+        "A0",
+        "R30",
+        "R60",
+        "R90",
+        "K6"
+      ],
+      "preventive": [
+        "A0",
+        "A3",
+        "A6",
+        "A7"
+      ],
+      "immediate_rule": "an immediate response needs no CAPEX and no lead time; anything else is preventive planning"
+    }
+  }
+}

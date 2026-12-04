@@ -1,0 +1,3342 @@
+{
+ "scenario_id": "B_GROWTH_110",
+ "family": "B",
+ "title": "Demand growth (demand 110)",
+ "label": "SYNTHETIC demonstration case; demand forecast is an assumption",
+ "question": "What changes can economically close the growth gap, and do they meet demand on enough shifts?",
+ "project_hash": "f4ddcd461b9f9930",
+ "analysis_project_hash": "a3012ffbd28fdabb",
+ "options_sha256": "6bbb9a82bdd35ac01cac66b9d0bf13fc756c9bbe2e30374f76984531b052d4a1",
+ "seed": 42,
+ "draws": 60,
+ "reps": 8,
+ "phys_reps": 30,
+ "service_target": 0.95,
+ "service_target_label": "management assumption: minimum share of shifts that meet demand",
+ "baseline_status": {
+  "code": "mean_capacity_shortfall",
+  "text": "mean output 102.7 is below demand 110; 0% of shifts meet it",
+  "target": 0.95
+ },
+ "physical": {
+  "demand": 110,
+  "seed": 42,
+  "replications": 30,
+  "rows": [
+   {
+    "id": "A0",
+    "name": "No investment (baseline)",
+    "type": "do_nothing",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 0,
+    "immediate": true,
+    "assumption": "Keep the line as it is.",
+    "status": "feasible",
+    "changes": [],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 102.7,
+      "lo": 101.55578859364805,
+      "hi": 103.84421140635196,
+      "sd": 3.064254423577421,
+      "n": 30
+     },
+     "shifts_meeting_demand": 0,
+     "p_meet": 0.0,
+     "p_meet_ci95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "expected_shortfall": {
+      "mean": 7.3,
+      "lo": 6.155788593648036,
+      "hi": 8.444211406351963,
+      "sd": 3.064254423577421,
+      "n": 30
+     },
+     "p90_shortfall": 11.100000000000001,
+     "max_shortfall": 13.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "sd": 0.0,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.7714990051851853,
+      "blocked": 0.22850099481481473,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.8605893628148149,
+      "blocked": 0.1394106371851853,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8015997419259258,
+      "blocked": 0.1586145257777778,
+      "starved": 0.0011609377037037033,
+      "down": 0.03862479459259259
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.961687013037037,
+      "blocked": 0.01709447199999999,
+      "starved": 0.01420816948148148,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.8891035374074074,
+      "blocked": 0.0,
+      "starved": 0.05551933933333339,
+      "down": 0.05537712325925925
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.7821651639999999,
+      "blocked": 0.0,
+      "starved": 0.21783483600000014,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 17.26799172940741,
+    "flow_time_min": 73.17853244211933,
+    "handler_utilization": 0.45853977688888914,
+    "handler_m_per_unit": 17.174656509810905,
+    "goods": [
+     100.0,
+     104.0,
+     106.0,
+     98.0,
+     105.0,
+     102.0,
+     100.0,
+     101.0,
+     101.0,
+     105.0,
+     104.0,
+     103.0,
+     107.0,
+     97.0,
+     98.0,
+     100.0,
+     99.0,
+     108.0,
+     104.0,
+     105.0,
+     101.0,
+     107.0,
+     100.0,
+     101.0,
+     107.0,
+     101.0,
+     103.0,
+     106.0,
+     106.0,
+     102.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "Standard work and fixture rework at S4",
+    "type": "process_improvement",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 1500.0,
+    "lead_time_weeks": 3.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "Kaizen on S4: a revised work sequence and a quick-locate fixture cut every S4 task element's mean time by 8% and its variability by 15%. Practical ceiling for this kind of change: 15%.",
+    "status": "feasible",
+    "changes": [
+     "S4 element means -8.0%, CVs -15.0%"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 106.93333333333334,
+      "lo": 105.4143859020333,
+      "hi": 108.45228076463337,
+      "sd": 4.067815929559942,
+      "n": 30
+     },
+     "shifts_meeting_demand": 7,
+     "p_meet": 0.23333333333333334,
+     "p_meet_ci95": [
+      0.11792388080557861,
+      0.40928326306719587
+     ],
+     "expected_shortfall": {
+      "mean": 3.6333333333333333,
+      "lo": 2.446495021833006,
+      "hi": 4.8201716448336605,
+      "sd": 3.1784113721440646,
+      "n": 30
+     },
+     "p90_shortfall": 8.0,
+     "max_shortfall": 10.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 4.233333333333333,
+     "lo": 3.3098725557458435,
+     "hi": 5.156794110920823,
+     "sd": 2.4730733822559707,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.8135025865925927,
+      "blocked": 0.18649741340740722,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.9072951602222221,
+      "blocked": 0.0927048397777778,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8431831923703705,
+      "blocked": 0.11254613577777768,
+      "starved": 0.00381371503703705,
+      "down": 0.040456956814814794
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9251327515555554,
+      "blocked": 0.033768889111111124,
+      "starved": 0.019613746518518528,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.9250346031111112,
+      "blocked": 0.0,
+      "starved": 0.018494464814814825,
+      "down": 0.05647093207407406
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8137542518518518,
+      "blocked": 0.0,
+      "starved": 0.18624574814814818,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S4 -> S5",
+    "wip_avg": 17.419518809925922,
+    "flow_time_min": 70.48320065086432,
+    "handler_utilization": 0.4770393370370371,
+    "handler_m_per_unit": 17.04444191885735,
+    "goods": [
+     107.0,
+     112.0,
+     107.0,
+     100.0,
+     109.0,
+     107.0,
+     104.0,
+     104.0,
+     105.0,
+     109.0,
+     110.0,
+     106.0,
+     108.0,
+     102.0,
+     101.0,
+     102.0,
+     104.0,
+     115.0,
+     104.0,
+     107.0,
+     102.0,
+     116.0,
+     102.0,
+     109.0,
+     112.0,
+     110.0,
+     108.0,
+     108.0,
+     112.0,
+     106.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "Robot-assisted screw driving at S4",
+    "type": "robot_assist",
+    "capex_usd": 145000.0,
+    "opex_usd_per_year": 11000.0,
+    "lead_time_weeks": 14.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "A collaborative robot drives the 8 screws while the operator loads and checks. The fastening element's mean time falls 40% and its CV to 0.10. The robot cell adds its own fault mode, and its guarding enlarges the S4 footprint.",
+    "status": "feasible",
+    "changes": [
+     "S4.fasten mean -40.0%, CV 0.1",
+     "S4 gains failure mode S4_robot (MTBF 480.0 busy min)",
+     "S4 footprint 3.6 x 2.6 m",
+     "O4 footprint moved/resized",
+     "route node N_O4 moved to (17.8, 8.0)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 106.26666666666667,
+      "lo": 104.49359189191388,
+      "hi": 108.03974144141945,
+      "sd": 4.748381454430721,
+      "n": 30
+     },
+     "shifts_meeting_demand": 7,
+     "p_meet": 0.23333333333333334,
+     "p_meet_ci95": [
+      0.11792388080557861,
+      0.40928326306719587
+     ],
+     "expected_shortfall": {
+      "mean": 4.233333333333333,
+      "lo": 2.734299898940164,
+      "hi": 5.732366767726503,
+      "sd": 4.014485266385092,
+      "n": 30
+     },
+     "p90_shortfall": 10.0,
+     "max_shortfall": 16.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 3.566666666666667,
+     "lo": 2.1534840949261733,
+     "hi": 4.97984923840716,
+     "sd": 3.784572433676905,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.8097635605185184,
+      "blocked": 0.19023643948148156,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.902915306,
+      "blocked": 0.09708469400000003,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8400773106666665,
+      "blocked": 0.1122307027407407,
+      "starved": 0.006598574814814837,
+      "down": 0.04109341177777776
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.7668785545925926,
+      "blocked": 0.04732011429629631,
+      "starved": 0.03717343155555551,
+      "down": 0.023192392888888892
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.9185631247407408,
+      "blocked": 0.0,
+      "starved": 0.02548930103703703,
+      "down": 0.0559475742222222
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8086296123703705,
+      "blocked": 0.0,
+      "starved": 0.1913703876296296,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S4 -> S5",
+    "wip_avg": 17.285211265555557,
+    "flow_time_min": 70.17164447350021,
+    "handler_utilization": 0.4730237476296296,
+    "handler_m_per_unit": 17.018161331962435,
+    "goods": [
+     107.0,
+     112.0,
+     106.0,
+     100.0,
+     106.0,
+     107.0,
+     106.0,
+     104.0,
+     94.0,
+     109.0,
+     110.0,
+     106.0,
+     108.0,
+     104.0,
+     101.0,
+     99.0,
+     103.0,
+     110.0,
+     104.0,
+     107.0,
+     102.0,
+     117.0,
+     100.0,
+     111.0,
+     112.0,
+     113.0,
+     107.0,
+     108.0,
+     109.0,
+     106.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "Second electrical tester at S5",
+    "type": "parallel_server",
+    "capex_usd": 98000.0,
+    "opex_usd_per_year": 7000.0,
+    "lead_time_weeks": 10.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "A second identical tester runs in parallel, fed from the same inbound rack. Each tester has its own fixture-fault process. The existing test operator tends both.",
+    "status": "feasible",
+    "changes": [
+     "S5 servers 1 -> 2",
+     "S5 footprint 5.0 x 2.6 m",
+     "B45 footprint moved/resized",
+     "route node N_B45 moved to (17.4, 8.0)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 105.4,
+      "lo": 104.29664745060165,
+      "hi": 106.50335254939836,
+      "sd": 2.9548323950367505,
+      "n": 30
+     },
+     "shifts_meeting_demand": 0,
+     "p_meet": 0.0,
+     "p_meet_ci95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "expected_shortfall": {
+      "mean": 4.6,
+      "lo": 3.4966474506016425,
+      "hi": 5.703352549398357,
+      "sd": 2.954832395036751,
+      "n": 30
+     },
+     "p90_shortfall": 9.0,
+     "max_shortfall": 12.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 2.7,
+     "lo": 1.589913668426322,
+     "hi": 3.8100863315736784,
+     "sd": 2.9728657948993864,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.7928120786666669,
+      "blocked": 0.20718792133333336,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.8841583116296298,
+      "blocked": 0.11584168837037026,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8221578919259259,
+      "blocked": 0.13610490518518523,
+      "starved": 0.0018754651851851823,
+      "down": 0.03986173770370371
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9850173184444445,
+      "blocked": 0.0,
+      "starved": 0.01498268155555555,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 2,
+      "busy": 0.4556556048518518,
+      "blocked": 0.0,
+      "starved": 0.5111018796296296,
+      "down": 0.032823028407407404
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8022057727407405,
+      "blocked": 0.0,
+      "starved": 0.19779422725925933,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 16.52045227325926,
+    "flow_time_min": 68.1841511774555,
+    "handler_utilization": 0.46930211051851844,
+    "handler_m_per_unit": 17.066549538530605,
+    "goods": [
+     99.0,
+     104.0,
+     108.0,
+     109.0,
+     105.0,
+     106.0,
+     102.0,
+     104.0,
+     105.0,
+     105.0,
+     107.0,
+     109.0,
+     108.0,
+     98.0,
+     106.0,
+     105.0,
+     105.0,
+     106.0,
+     106.0,
+     109.0,
+     101.0,
+     108.0,
+     108.0,
+     104.0,
+     109.0,
+     101.0,
+     103.0,
+     108.0,
+     107.0,
+     107.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "A4",
+    "name": "Larger S5 inbound rack (B45: 2 to 5)",
+    "type": "buffer_capacity",
+    "capex_usd": 3500.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 1.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "A bigger floor rack in front of the tester holds up to 5 units, so S4 and S5 are less tightly coupled.",
+    "status": "feasible",
+    "changes": [
+     "B45 capacity 2 -> 5",
+     "B45 footprint 1.4 x 1.4 m"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 103.8,
+      "lo": 102.62571902258861,
+      "hi": 104.97428097741138,
+      "sd": 3.144782213828772,
+      "n": 30
+     },
+     "shifts_meeting_demand": 1,
+     "p_meet": 0.03333333333333333,
+     "p_meet_ci95": [
+      0.005908590316197976,
+      0.16670391146115726
+     ],
+     "expected_shortfall": {
+      "mean": 6.2,
+      "lo": 5.025719022588613,
+      "hi": 7.374280977411387,
+      "sd": 3.144782213828772,
+      "n": 30
+     },
+     "p90_shortfall": 10.0,
+     "max_shortfall": 13.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 1.1,
+     "lo": 0.6576361218984448,
+     "hi": 1.5423638781015554,
+     "sd": 1.1846722229638327,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.7862580289629632,
+      "blocked": 0.21374197103703693,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.8771241025925925,
+      "blocked": 0.12287589740740731,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8153274692592595,
+      "blocked": 0.14396066785185177,
+      "starved": 0.0015819015555555505,
+      "down": 0.039129961333333324
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.976946896148148,
+      "blocked": 0.006355457407407409,
+      "starved": 0.014094425185185194,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.8994826263703702,
+      "blocked": 0.0,
+      "starved": 0.04478538237037033,
+      "down": 0.05573199125925924
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.7912560317037036,
+      "blocked": 0.0,
+      "starved": 0.20874396829629624,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 18.02176597977778,
+    "flow_time_min": 74.94771090784319,
+    "handler_utilization": 0.4647089380740741,
+    "handler_m_per_unit": 17.229862515664845,
+    "goods": [
+     101.0,
+     104.0,
+     107.0,
+     99.0,
+     105.0,
+     104.0,
+     100.0,
+     102.0,
+     105.0,
+     105.0,
+     104.0,
+     106.0,
+     108.0,
+     97.0,
+     100.0,
+     103.0,
+     101.0,
+     108.0,
+     104.0,
+     106.0,
+     101.0,
+     107.0,
+     101.0,
+     101.0,
+     110.0,
+     101.0,
+     104.0,
+     108.0,
+     107.0,
+     105.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "A5",
+    "name": "Relocate the S5 test cell next to S6",
+    "type": "layout",
+    "capex_usd": 28000.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 4.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "Move the tester, its inbound rack and its outbound staging west, across the aisle from S4, to shorten the handler's trips.",
+    "status": "feasible",
+    "changes": [
+     "S5 moved to (15.5, 4.4)",
+     "B45 footprint moved/resized",
+     "O5 footprint moved/resized",
+     "route node N_S5 moved to (15.5, 8.0)",
+     "route node N_B45 moved to (17.6, 8.0)",
+     "route graph redrawn (8 edges)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 102.76666666666667,
+      "lo": 101.59532370229743,
+      "hi": 103.9380096310359,
+      "sd": 3.136914070397446,
+      "n": 30
+     },
+     "shifts_meeting_demand": 0,
+     "p_meet": 0.0,
+     "p_meet_ci95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "expected_shortfall": {
+      "mean": 7.233333333333333,
+      "lo": 6.061990368964096,
+      "hi": 8.40467629770257,
+      "sd": 3.136914070397446,
+      "n": 30
+     },
+     "p90_shortfall": 11.100000000000001,
+     "max_shortfall": 13.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 0.06666666666666667,
+     "lo": -0.06968197614218023,
+     "hi": 0.20301530947551355,
+     "sd": 0.3651483716701107,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.7718439589629631,
+      "blocked": 0.22815604103703707,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.8609549274814815,
+      "blocked": 0.13904507251851844,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8019243565925929,
+      "blocked": 0.158301199185185,
+      "starved": 0.0011609377037037033,
+      "down": 0.03861350651851851
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9619546874814815,
+      "blocked": 0.017254046814814808,
+      "starved": 0.014237093481481475,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.8891733850370371,
+      "blocked": 0.0,
+      "starved": 0.05545054955555549,
+      "down": 0.05537606540740741
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.7823509037037036,
+      "blocked": 0.0,
+      "starved": 0.21764909629629636,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 17.234526930814816,
+    "flow_time_min": 73.00954312072018,
+    "handler_utilization": 0.42463225370370367,
+    "handler_m_per_unit": 10.90413023522646,
+    "goods": [
+     100.0,
+     104.0,
+     107.0,
+     98.0,
+     105.0,
+     102.0,
+     100.0,
+     101.0,
+     101.0,
+     105.0,
+     104.0,
+     104.0,
+     107.0,
+     97.0,
+     98.0,
+     100.0,
+     99.0,
+     108.0,
+     104.0,
+     105.0,
+     100.0,
+     107.0,
+     100.0,
+     101.0,
+     107.0,
+     101.0,
+     103.0,
+     106.0,
+     106.0,
+     103.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "A6",
+    "name": "S5 preventive maintenance programme",
+    "type": "reliability",
+    "capex_usd": 4000.0,
+    "opex_usd_per_year": 9000.0,
+    "lead_time_weeks": 4.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "Monthly PM of the tester fixtures and contacts: S5_fix failures 1.6x less frequent (MTBF 150 -> 240 busy min) and repairs 15% shorter. Engineering judgement.",
+    "status": "feasible",
+    "changes": [
+     "S5_fix: MTBF x1.6, repair x0.85, response x1"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 104.43333333333334,
+      "lo": 103.43965131891366,
+      "hi": 105.42701534775301,
+      "sd": 2.6611293082829133,
+      "n": 30
+     },
+     "shifts_meeting_demand": 0,
+     "p_meet": 0.0,
+     "p_meet_ci95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "expected_shortfall": {
+      "mean": 5.566666666666666,
+      "lo": 4.572984652246989,
+      "hi": 6.560348681086344,
+      "sd": 2.6611293082829137,
+      "n": 30
+     },
+     "p90_shortfall": 9.0,
+     "max_shortfall": 12.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 1.7333333333333334,
+     "lo": 0.8349437959343566,
+     "hi": 2.63172287073231,
+     "sd": 2.4059313679168897,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.7845761780740739,
+      "blocked": 0.21542382192592602,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.874898921111111,
+      "blocked": 0.12510107888888886,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8139537497037038,
+      "blocked": 0.1448925546666666,
+      "starved": 0.0014541442222222184,
+      "down": 0.03969955140740741
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9767111805185186,
+      "blocked": 0.005425646740740738,
+      "starved": 0.01408054859259259,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.902557212962963,
+      "blocked": 0.0,
+      "starved": 0.06836432637037036,
+      "down": 0.02907846066666667
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.7943293278518517,
+      "blocked": 0.0,
+      "starved": 0.2056706721481482,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 16.96833329962963,
+    "flow_time_min": 70.63300284109604,
+    "handler_utilization": 0.46543247762962975,
+    "handler_m_per_unit": 17.156421726880208,
+    "goods": [
+     100.0,
+     104.0,
+     104.0,
+     106.0,
+     105.0,
+     103.0,
+     102.0,
+     101.0,
+     104.0,
+     105.0,
+     107.0,
+     106.0,
+     109.0,
+     98.0,
+     106.0,
+     104.0,
+     101.0,
+     106.0,
+     104.0,
+     108.0,
+     101.0,
+     107.0,
+     105.0,
+     104.0,
+     108.0,
+     101.0,
+     104.0,
+     108.0,
+     106.0,
+     106.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "OT30",
+    "name": "Break relief: run the line through the 30-minute break",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 44750.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 0.0,
+    "immediate": true,
+    "assumption": "Relief operators keep every station running through the planned break, every shift, before the shipping cutoff.",
+    "status": "feasible",
+    "changes": [
+     "relief crew runs the line through 30 min of the break (scheduled 450 -> 480 min)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 109.73333333333333,
+      "lo": 108.61554971631995,
+      "hi": 110.85111695034672,
+      "sd": 2.993479503893402,
+      "n": 30
+     },
+     "shifts_meeting_demand": 16,
+     "p_meet": 0.5333333333333333,
+     "p_meet_ci95": [
+      0.3614229949695976,
+      0.6976761120463056
+     ],
+     "expected_shortfall": {
+      "mean": 1.4,
+      "lo": 0.76752390545412,
+      "hi": 2.03247609454588,
+      "sd": 1.693802089159586,
+      "n": 30
+     },
+     "p90_shortfall": 4.0,
+     "max_shortfall": 5.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 7.033333333333333,
+     "lo": 6.635207855804679,
+     "hi": 7.4314588108619875,
+     "sd": 1.0661996103898193,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.7712272071527779,
+      "blocked": 0.22877279284722218,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.8604683386805554,
+      "blocked": 0.13953166131944456,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8028161757638889,
+      "blocked": 0.15872020874999998,
+      "starved": 0.0010883790972222218,
+      "down": 0.037375236388888886
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9624496589583331,
+      "blocked": 0.01686595249999999,
+      "starved": 0.013674846388888882,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.8908153030555555,
+      "blocked": 0.0,
+      "starved": 0.05387148798611121,
+      "down": 0.055313208958333325
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.7831780131944446,
+      "blocked": 0.0,
+      "starved": 0.2168219868055557,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 17.292825723958334,
+    "flow_time_min": 73.363408616702,
+    "handler_utilization": 0.4591636116666668,
+    "handler_m_per_unit": 17.164440316078174,
+    "goods": [
+     107.0,
+     110.0,
+     111.0,
+     106.0,
+     113.0,
+     110.0,
+     107.0,
+     106.0,
+     108.0,
+     112.0,
+     112.0,
+     111.0,
+     113.0,
+     105.0,
+     105.0,
+     108.0,
+     107.0,
+     115.0,
+     108.0,
+     111.0,
+     107.0,
+     115.0,
+     108.0,
+     108.0,
+     114.0,
+     108.0,
+     110.0,
+     114.0,
+     113.0,
+     110.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "OT60",
+    "name": "Planned 60-minute shift extension",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 89500.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 0.0,
+    "immediate": true,
+    "assumption": "Every shift works 60 planned minutes longer before the shipping cutoff (the cutoff moves with the plan).",
+    "status": "feasible",
+    "changes": [
+     "shift extended by 60 min before the shipping cutoff (scheduled 450 -> 510 min)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 116.6,
+      "lo": 115.37678655411204,
+      "hi": 117.82321344588794,
+      "sd": 3.2758257711237673,
+      "n": 30
+     },
+     "shifts_meeting_demand": 30,
+     "p_meet": 1.0,
+     "p_meet_ci95": [
+      0.886486605238548,
+      1.0
+     ],
+     "expected_shortfall": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "sd": 0.0,
+      "n": 30
+     },
+     "p90_shortfall": 0.0,
+     "max_shortfall": 0.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 13.9,
+     "lo": 13.277098725441078,
+     "hi": 14.522901274558922,
+     "sd": 1.6681602503026065,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.7689793263398692,
+      "blocked": 0.2310206736601306,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.8589713459477123,
+      "blocked": 0.14102865405228768,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8014549432026146,
+      "blocked": 0.15971527313725487,
+      "starved": 0.0010243567973856206,
+      "down": 0.03780542686274511
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9623463954248365,
+      "blocked": 0.017706571633986926,
+      "starved": 0.012937322352941169,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.8909514922875815,
+      "blocked": 0.0,
+      "starved": 0.05362082980392166,
+      "down": 0.05542767790849672
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.7823903765359478,
+      "blocked": 0.0,
+      "starved": 0.2176096234640523,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 17.301181157254902,
+    "flow_time_min": 73.45436362151172,
+    "handler_utilization": 0.45888660424836625,
+    "handler_m_per_unit": 17.155996760235546,
+    "goods": [
+     115.0,
+     118.0,
+     119.0,
+     114.0,
+     117.0,
+     118.0,
+     114.0,
+     111.0,
+     113.0,
+     119.0,
+     119.0,
+     118.0,
+     120.0,
+     112.0,
+     112.0,
+     113.0,
+     114.0,
+     122.0,
+     116.0,
+     114.0,
+     114.0,
+     123.0,
+     115.0,
+     115.0,
+     122.0,
+     115.0,
+     117.0,
+     121.0,
+     120.0,
+     118.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "OT90",
+    "name": "Planned 90-minute shift extension",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 134250.0,
+    "lead_time_weeks": 0.0,
+    "event_cost_usd": 0.0,
+    "immediate": true,
+    "assumption": "As OT60 but 90 minutes. Labour policy allows at most 60 planned minutes per shift.",
+    "status": "infeasible",
+    "reasons": [
+     "90 min of overtime exceeds the 60 min per shift that crew and equipment availability allow"
+    ],
+    "changes": []
+   },
+   {
+    "id": "K1",
+    "name": "S4 standard work + larger S5 rack",
+    "type": "combination",
+    "capex_usd": 12500.0,
+    "opex_usd_per_year": 1500.0,
+    "lead_time_weeks": 3.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "A1 raises the S4 rate; A4 then absorbs the S5 failures that A1 exposes when the constraint moves to S5.",
+    "status": "feasible",
+    "changes": [
+     "[A1] S4 element means -8.0%, CVs -15.0%",
+     "[A4] B45 capacity 2 -> 5",
+     "[A4] B45 footprint 1.4 x 1.4 m"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 107.16666666666667,
+      "lo": 105.65676744123729,
+      "hi": 108.67656589209605,
+      "sd": 4.043584389207635,
+      "n": 30
+     },
+     "shifts_meeting_demand": 8,
+     "p_meet": 0.26666666666666666,
+     "p_meet_ci95": [
+      0.14182663247581012,
+      0.4444796184128676
+     ],
+     "expected_shortfall": {
+      "mean": 3.4,
+      "lo": 2.2086465447559904,
+      "hi": 4.591353455244009,
+      "sd": 3.1905031491643423,
+      "n": 30
+     },
+     "p90_shortfall": 8.0,
+     "max_shortfall": 10.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 4.466666666666667,
+     "lo": 3.502203765817329,
+     "hi": 5.431129567516005,
+     "sd": 2.5828790850165815,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.8302328301481481,
+      "blocked": 0.16976716985185192,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.9262941774074072,
+      "blocked": 0.07370582259259263,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8613368222222222,
+      "blocked": 0.09091486837037047,
+      "starved": 0.0061585135555555694,
+      "down": 0.04158979585185184
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9423175577777779,
+      "blocked": 0.024011581407407424,
+      "starved": 0.019053004962962954,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.9267778484444446,
+      "blocked": 0.0,
+      "starved": 0.01553620614814815,
+      "down": 0.057685945407407416
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8153479638518518,
+      "blocked": 0.0,
+      "starved": 0.18465203614814818,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S4 -> S5",
+    "wip_avg": 18.666677326222224,
+    "flow_time_min": 73.8780222130569,
+    "handler_utilization": 0.481589722148148,
+    "handler_m_per_unit": 17.11174888462339,
+    "goods": [
+     109.0,
+     112.0,
+     107.0,
+     100.0,
+     109.0,
+     107.0,
+     104.0,
+     106.0,
+     105.0,
+     109.0,
+     110.0,
+     106.0,
+     108.0,
+     102.0,
+     101.0,
+     103.0,
+     104.0,
+     115.0,
+     104.0,
+     107.0,
+     102.0,
+     116.0,
+     102.0,
+     109.0,
+     112.0,
+     110.0,
+     110.0,
+     108.0,
+     112.0,
+     106.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "K2",
+    "name": "S4 standard work + planned 60-minute extension",
+    "type": "combination",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 91000.0,
+    "lead_time_weeks": 3.0,
+    "event_cost_usd": 0.0,
+    "immediate": false,
+    "assumption": "A rate gain plus more production time; no capital beyond A1.",
+    "status": "feasible",
+    "changes": [
+     "[A1] S4 element means -8.0%, CVs -15.0%",
+     "[OT60] shift extended by 60 min before the shipping cutoff (scheduled 450 -> 510 min)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 121.03333333333333,
+      "lo": 119.35627560707853,
+      "hi": 122.71039105958813,
+      "sd": 4.491243076010926,
+      "n": 30
+     },
+     "shifts_meeting_demand": 30,
+     "p_meet": 1.0,
+     "p_meet_ci95": [
+      0.886486605238548,
+      1.0
+     ],
+     "expected_shortfall": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "sd": 0.0,
+      "n": 30
+     },
+     "p90_shortfall": 0.0,
+     "max_shortfall": 0.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 18.333333333333332,
+     "lo": 17.08009155945874,
+     "hi": 19.586575107207924,
+     "sd": 3.356243110397689,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.8078577800000004,
+      "blocked": 0.19214221999999972,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.9030467201960785,
+      "blocked": 0.09695327980392159,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8410382433333334,
+      "blocked": 0.115455390980392,
+      "starved": 0.003365042679738574,
+      "down": 0.04014132300653593
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9233740384313723,
+      "blocked": 0.03639968078431375,
+      "starved": 0.018185767450980397,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.9251201301960784,
+      "blocked": 0.0,
+      "starved": 0.01649707124183007,
+      "down": 0.05838279856209149
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8121566400000001,
+      "blocked": 0.0,
+      "starved": 0.18784335999999996,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S4 -> S5",
+    "wip_avg": 17.52315073006536,
+    "flow_time_min": 71.07035918752283,
+    "handler_utilization": 0.47646550326797393,
+    "handler_m_per_unit": 17.054352995044802,
+    "goods": [
+     123.0,
+     127.0,
+     121.0,
+     115.0,
+     120.0,
+     123.0,
+     119.0,
+     113.0,
+     115.0,
+     125.0,
+     125.0,
+     119.0,
+     123.0,
+     118.0,
+     116.0,
+     117.0,
+     120.0,
+     130.0,
+     117.0,
+     116.0,
+     118.0,
+     129.0,
+     116.0,
+     121.0,
+     127.0,
+     124.0,
+     123.0,
+     123.0,
+     127.0,
+     121.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "K3",
+    "name": "S4 standard work + second S5 tester",
+    "type": "combination",
+    "capex_usd": 107000.0,
+    "opex_usd_per_year": 8500.0,
+    "lead_time_weeks": 10.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "Lifts S4 and adds parallel S5 capacity so the constraint cannot simply move to S5.",
+    "status": "feasible",
+    "changes": [
+     "[A1] S4 element means -8.0%, CVs -15.0%",
+     "[A3] S5 servers 1 -> 2",
+     "[A3] S5 footprint 5.0 x 2.6 m",
+     "[A3] B45 footprint moved/resized",
+     "[A3] route node N_B45 moved to (17.4, 8.0)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 113.63333333333334,
+      "lo": 112.18719299515791,
+      "hi": 115.07947367150877,
+      "sd": 3.872834953198063,
+      "n": 30
+     },
+     "shifts_meeting_demand": 25,
+     "p_meet": 0.8333333333333334,
+     "p_meet_ci95": [
+      0.6643564934133498,
+      0.9266345767456822
+     ],
+     "expected_shortfall": {
+      "mean": 0.4666666666666667,
+      "lo": -0.058975813200822125,
+      "hi": 0.9923091465341555,
+      "sd": 1.4076964145021817,
+      "n": 30
+     },
+     "p90_shortfall": 1.0,
+     "max_shortfall": 6.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 10.933333333333334,
+     "lo": 9.658788473785506,
+     "hi": 12.20787819288116,
+     "sd": 3.413293821610392,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.8564476168148151,
+      "blocked": 0.143552383185185,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.9563768294074073,
+      "blocked": 0.043623170592592554,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8940392033333332,
+      "blocked": 0.05494410822222219,
+      "starved": 0.00880813577777783,
+      "down": 0.04220855266666668
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9779830971851852,
+      "blocked": 0.0,
+      "starved": 0.022016902814814818,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 2,
+      "busy": 0.49292727948148146,
+      "blocked": 0.0,
+      "starved": 0.4705082664444445,
+      "down": 0.03634357625925926
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8654720723703704,
+      "blocked": 0.0,
+      "starved": 0.13452792762962956,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S4",
+    "constraint_moves": "S4 -> S4",
+    "wip_avg": 15.33898699955556,
+    "flow_time_min": 58.81860515921677,
+    "handler_utilization": 0.5072168633333333,
+    "handler_m_per_unit": 17.064531432851226,
+    "goods": [
+     109.0,
+     113.0,
+     116.0,
+     117.0,
+     112.0,
+     117.0,
+     109.0,
+     113.0,
+     110.0,
+     112.0,
+     115.0,
+     117.0,
+     118.0,
+     105.0,
+     113.0,
+     111.0,
+     114.0,
+     115.0,
+     116.0,
+     117.0,
+     104.0,
+     119.0,
+     116.0,
+     113.0,
+     119.0,
+     109.0,
+     111.0,
+     116.0,
+     115.0,
+     118.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "K4",
+    "name": "S4 standard work + break relief",
+    "type": "combination",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 46250.0,
+    "lead_time_weeks": 3.0,
+    "event_cost_usd": 0.0,
+    "immediate": false,
+    "assumption": "A rate gain plus 30 more productive minutes before the cutoff.",
+    "status": "feasible",
+    "changes": [
+     "[A1] S4 element means -8.0%, CVs -15.0%",
+     "[OT30] relief crew runs the line through 30 min of the break (scheduled 450 -> 480 min)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 113.9,
+      "lo": 112.32994773093812,
+      "hi": 115.4700522690619,
+      "sd": 4.2046771986476665,
+      "n": 30
+     },
+     "shifts_meeting_demand": 23,
+     "p_meet": 0.7666666666666667,
+     "p_meet_ci95": [
+      0.5907167369328042,
+      0.8820761191944214
+     ],
+     "expected_shortfall": {
+      "mean": 0.36666666666666664,
+      "lo": 0.0810518614163328,
+      "hi": 0.6522814719170005,
+      "sd": 0.7648904962570575,
+      "n": 30
+     },
+     "p90_shortfall": 1.1000000000000014,
+     "max_shortfall": 3.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 11.2,
+     "lo": 10.08883139622662,
+     "hi": 12.311168603773378,
+     "sd": 2.97576417308111,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.8098841792361111,
+      "blocked": 0.19011582076388864,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.9041914847916666,
+      "blocked": 0.09580851520833332,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.8415866739583334,
+      "blocked": 0.11493700743055543,
+      "starved": 0.0035753578472222354,
+      "down": 0.03990096076388887
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.9237431349305556,
+      "blocked": 0.035485382083333364,
+      "starved": 0.018912094513888887,
+      "down": 0.0
+     },
+     {
+      "station": "S5",
+      "servers": 1,
+      "busy": 0.9244628610416668,
+      "blocked": 0.0,
+      "starved": 0.017364880902777786,
+      "down": 0.05817225805555555
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8128675074305554,
+      "blocked": 0.0,
+      "starved": 0.18713249256944442,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S5",
+    "constraint_moves": "S4 -> S5",
+    "wip_avg": 17.471180795833334,
+    "flow_time_min": 70.73556469203449,
+    "handler_utilization": 0.4765833006944445,
+    "handler_m_per_unit": 17.0631764155453,
+    "goods": [
+     115.0,
+     119.0,
+     114.0,
+     108.0,
+     117.0,
+     115.0,
+     112.0,
+     107.0,
+     109.0,
+     117.0,
+     117.0,
+     114.0,
+     115.0,
+     110.0,
+     108.0,
+     109.0,
+     113.0,
+     122.0,
+     110.0,
+     110.0,
+     109.0,
+     121.0,
+     109.0,
+     116.0,
+     119.0,
+     117.0,
+     116.0,
+     116.0,
+     119.0,
+     114.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "id": "K5",
+    "name": "S4 robot assist + second S5 tester",
+    "type": "combination",
+    "capex_usd": 243000.0,
+    "opex_usd_per_year": 18000.0,
+    "lead_time_weeks": 14.0,
+    "event_cost_usd": 0,
+    "immediate": false,
+    "assumption": "The largest physical capacity step in the library: S4 and S5 both lifted.",
+    "status": "feasible",
+    "changes": [
+     "[A2] S4.fasten mean -40.0%, CV 0.1",
+     "[A2] S4 gains failure mode S4_robot (MTBF 480.0 busy min)",
+     "[A2] S4 footprint 3.6 x 2.6 m",
+     "[A2] O4 footprint moved/resized",
+     "[A2] route node N_O4 moved to (17.8, 8.0)",
+     "[A3] S5 servers 1 -> 2",
+     "[A3] S5 footprint 5.0 x 2.6 m",
+     "[A3] B45 footprint moved/resized",
+     "[A3] route node N_B45 moved to (17.4, 8.0)"
+    ],
+    "service": {
+     "demand": 110,
+     "n_shifts": 30,
+     "good_units": {
+      "mean": 117.93333333333334,
+      "lo": 116.24356593482327,
+      "hi": 119.62310073184341,
+      "sd": 4.525280203428316,
+      "n": 30
+     },
+     "shifts_meeting_demand": 28,
+     "p_meet": 0.9333333333333333,
+     "p_meet_ci95": [
+      0.7867654148312584,
+      0.9815229763754831
+     ],
+     "expected_shortfall": {
+      "mean": 0.06666666666666667,
+      "lo": -0.028069506656465085,
+      "hi": 0.16140283998979843,
+      "sd": 0.2537081317024624,
+      "n": 30
+     },
+     "p90_shortfall": 0.0,
+     "max_shortfall": 1.0,
+     "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+    },
+    "delta_good_units": {
+     "mean": 15.233333333333333,
+     "lo": 13.47728831818132,
+     "hi": 16.989378348485346,
+     "sd": 4.70277492062112,
+     "n": 30
+    },
+    "good_units_after_cutoff": null,
+    "stations": [
+     {
+      "station": "S1",
+      "servers": 1,
+      "busy": 0.8707245983703705,
+      "blocked": 0.12927540162962947,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S2",
+      "servers": 1,
+      "busy": 0.9725372673333332,
+      "blocked": 0.027462732666666656,
+      "starved": 0.0,
+      "down": 0.0
+     },
+     {
+      "station": "S3",
+      "servers": 1,
+      "busy": 0.9199785407407407,
+      "blocked": 0.011569331629629625,
+      "starved": 0.02514400948148155,
+      "down": 0.04330811814814813
+     },
+     {
+      "station": "S4",
+      "servers": 1,
+      "busy": 0.8494701638518519,
+      "blocked": 0.00013661540740740833,
+      "starved": 0.12349510496296293,
+      "down": 0.026748831407407383
+     },
+     {
+      "station": "S5",
+      "servers": 2,
+      "busy": 0.5106294774074074,
+      "blocked": 0.003158575629629627,
+      "starved": 0.4456543942222222,
+      "down": 0.0381421097037037
+     },
+     {
+      "station": "S6",
+      "servers": 1,
+      "busy": 0.8964442308148148,
+      "blocked": 0.0,
+      "starved": 0.1035557691851852,
+      "down": 0.0
+     }
+    ],
+    "most_loaded_station": "S2",
+    "constraint_moves": "S4 -> S2",
+    "wip_avg": 12.78167087777778,
+    "flow_time_min": 48.40301338071482,
+    "handler_utilization": 0.5355816467407409,
+    "handler_m_per_unit": 18.66283590188074,
+    "goods": [
+     117.0,
+     116.0,
+     125.0,
+     124.0,
+     112.0,
+     121.0,
+     114.0,
+     119.0,
+     109.0,
+     118.0,
+     125.0,
+     118.0,
+     123.0,
+     111.0,
+     119.0,
+     116.0,
+     118.0,
+     113.0,
+     123.0,
+     121.0,
+     109.0,
+     123.0,
+     118.0,
+     118.0,
+     121.0,
+     113.0,
+     116.0,
+     119.0,
+     116.0,
+     123.0
+    ],
+    "late_goods": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "uncertainty": "operational (aleatory) only: configured parameters, paired replications"
+ },
+ "combinations_note": "combinations evaluated: no single option meets the service target",
+ "demand": 110,
+ "economic_optimum": {
+  "headline": "effectively tied: K4 and K3 (economically attractive but insufficient: P(meet) 81% < 95%)",
+  "tie": {
+   "first": "K4",
+   "second": "K3",
+   "diff_mean": 8349.710551156824,
+   "diff_ci95": [
+    -5962.025313982802,
+    22661.44641629645
+   ],
+   "p_first_better": 0.6666666666666666,
+   "effectively_tied": true,
+   "rule": "paired 95% interval contains 0, or |difference| < $5,000",
+   "reason": "interval contains 0"
+  },
+  "demand": 110,
+  "service_threshold": null,
+  "budget": null,
+  "recommended": "K4",
+  "no_action_meets_requirement": false,
+  "ranking": [
+   "K4",
+   "K3",
+   "K1",
+   "A1",
+   "OT30",
+   "OT60",
+   "K2",
+   "A6",
+   "A4",
+   "A3",
+   "A0",
+   "A5",
+   "K5",
+   "A2"
+  ],
+  "rows": [
+   {
+    "id": "A0",
+    "name": "No investment (baseline)",
+    "type": "do_nothing",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 104.07291666666667,
+     "p05": 99.4625,
+     "p95": 109.54375
+    },
+    "p_meet_demand": 0.14583333333333334,
+    "npv": {
+     "mean": 0.0,
+     "p05": 0.0,
+     "p95": 0.0,
+     "p_negative": 0.0
+    },
+    "rank": 11,
+    "decision_confidence": 0.016666666666666666,
+    "shortfall": {
+     "expected": 6.239583333333333,
+     "p90": 13.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "A1",
+    "name": "Standard work and fixture rework at S4",
+    "type": "process_improvement",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 1500.0,
+    "lead_time_weeks": 3.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 107.59375,
+     "p05": 102.0,
+     "p95": 112.06875
+    },
+    "p_meet_demand": 0.4166666666666667,
+    "npv": {
+     "mean": 115864.66099327667,
+     "p05": -783.8850199387401,
+     "p95": 322687.6047506212,
+     "p_negative": 0.06666666666666667
+    },
+    "rank": 4,
+    "decision_confidence": 0.2,
+    "shortfall": {
+     "expected": 3.6,
+     "p90": 10.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "A2",
+    "name": "Robot-assisted screw driving at S4",
+    "type": "robot_assist",
+    "capex_usd": 145000.0,
+    "opex_usd_per_year": 11000.0,
+    "lead_time_weeks": 14.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 106.27291666666666,
+     "p05": 100.49375,
+     "p95": 111.125
+    },
+    "p_meet_demand": 0.34375,
+    "npv": {
+     "mean": -104081.73438132118,
+     "p05": -238047.01496850257,
+     "p95": 129096.32722649239,
+     "p_negative": 0.8333333333333334
+    },
+    "rank": 14,
+    "decision_confidence": 0.0,
+    "shortfall": {
+     "expected": 4.777083333333334,
+     "p90": 12.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "A3",
+    "name": "Second electrical tester at S5",
+    "type": "parallel_server",
+    "capex_usd": 98000.0,
+    "opex_usd_per_year": 7000.0,
+    "lead_time_weeks": 10.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 107.56875,
+     "p05": 101.48125,
+     "p95": 114.04375
+    },
+    "p_meet_demand": 0.3770833333333333,
+    "npv": {
+     "mean": 13073.621626307568,
+     "p05": -97132.98994394035,
+     "p95": 193604.3821880598,
+     "p_negative": 0.5333333333333333
+    },
+    "rank": 10,
+    "decision_confidence": 0.016666666666666666,
+    "shortfall": {
+     "expected": 3.4875,
+     "p90": 9.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "A4",
+    "name": "Larger S5 inbound rack (B45: 2 to 5)",
+    "type": "buffer_capacity",
+    "capex_usd": 3500.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 1.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 104.94791666666667,
+     "p05": 99.98125,
+     "p95": 110.50625
+    },
+    "p_meet_demand": 0.18958333333333333,
+    "npv": {
+     "mean": 33952.10368144252,
+     "p05": -3500.0,
+     "p95": 82927.93157255965,
+     "p_negative": 0.08333333333333333
+    },
+    "rank": 9,
+    "decision_confidence": 0.03333333333333333,
+    "shortfall": {
+     "expected": 5.48125,
+     "p90": 12.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "A5",
+    "name": "Relocate the S5 test cell next to S6",
+    "type": "layout",
+    "capex_usd": 28000.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 4.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 104.10833333333333,
+     "p05": 99.59375,
+     "p95": 109.54375
+    },
+    "p_meet_demand": 0.14375,
+    "npv": {
+     "mean": -26288.01363925331,
+     "p05": -34042.30480263538,
+     "p95": -15915.390394729238,
+     "p_negative": 1.0
+    },
+    "rank": 12,
+    "decision_confidence": 0.0,
+    "shortfall": {
+     "expected": 6.204166666666667,
+     "p90": 13.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "A6",
+    "name": "S5 preventive maintenance programme",
+    "type": "reliability",
+    "capex_usd": 4000.0,
+    "opex_usd_per_year": 9000.0,
+    "lead_time_weeks": 4.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 105.94583333333334,
+     "p05": 100.7375,
+     "p95": 111.50625
+    },
+    "p_meet_demand": 0.24583333333333332,
+    "npv": {
+     "mean": 54308.24134543143,
+     "p05": -20918.45344737906,
+     "p95": 157329.53823036456,
+     "p_negative": 0.15
+    },
+    "rank": 8,
+    "decision_confidence": 0.16666666666666666,
+    "shortfall": {
+     "expected": 4.583333333333333,
+     "p90": 10.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "OT30",
+    "name": "Break relief: run the line through the 30-minute break",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 44750.0,
+    "lead_time_weeks": 0.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 110.9625,
+     "p05": 105.975,
+     "p95": 116.55624999999999
+    },
+    "p_meet_demand": 0.6208333333333333,
+    "npv": {
+     "mean": 107141.8732782369,
+     "p05": -50358.75281743049,
+     "p95": 224438.39218632603,
+     "p_negative": 0.18333333333333332
+    },
+    "rank": 5,
+    "decision_confidence": 0.0,
+    "shortfall": {
+     "expected": 1.8479166666666667,
+     "p90": 6.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "OT60",
+    "name": "Planned 60-minute shift extension",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 89500.0,
+    "lead_time_weeks": 0.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 117.89375,
+     "p05": 112.85625,
+     "p95": 124.525
+    },
+    "p_meet_demand": 0.925,
+    "npv": {
+     "mean": 71289.75707488102,
+     "p05": -155739.10593538688,
+     "p95": 282257.7009767091,
+     "p_negative": 0.38333333333333336
+    },
+    "rank": 6,
+    "decision_confidence": 0.0,
+    "shortfall": {
+     "expected": 0.33125,
+     "p90": 0.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "OT90",
+    "name": "Planned 90-minute shift extension",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 134250.0,
+    "lead_time_weeks": 0.0,
+    "status": "infeasible",
+    "reasons": [
+     "90 min of overtime exceeds the 60 min per shift that crew and equipment availability allow"
+    ]
+   },
+   {
+    "id": "K1",
+    "name": "S4 standard work + larger S5 rack",
+    "type": "combination",
+    "capex_usd": 12500.0,
+    "opex_usd_per_year": 1500.0,
+    "lead_time_weeks": 3.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 107.99583333333334,
+     "p05": 103.08125,
+     "p95": 112.21249999999999
+    },
+    "p_meet_demand": 0.45208333333333334,
+    "npv": {
+     "mean": 125551.01836868365,
+     "p05": 7888.137172744608,
+     "p95": 320100.50641507236,
+     "p_negative": 0.03333333333333333
+    },
+    "rank": 3,
+    "decision_confidence": 0.1,
+    "shortfall": {
+     "expected": 3.3291666666666666,
+     "p90": 10.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "K2",
+    "name": "S4 standard work + planned 60-minute extension",
+    "type": "combination",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 91000.0,
+    "lead_time_weeks": 3.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 121.85625,
+     "p05": 115.95,
+     "p95": 127.14375
+    },
+    "p_meet_demand": 0.9625,
+    "npv": {
+     "mean": 64742.16778400661,
+     "p05": -165106.18462116393,
+     "p95": 280694.12818586366,
+     "p_negative": 0.4
+    },
+    "rank": 7,
+    "decision_confidence": 0.016666666666666666,
+    "shortfall": {
+     "expected": 0.175,
+     "p90": 0.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "K3",
+    "name": "S4 standard work + second S5 tester",
+    "type": "combination",
+    "capex_usd": 107000.0,
+    "opex_usd_per_year": 8500.0,
+    "lead_time_weeks": 10.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 114.675,
+     "p05": 108.575,
+     "p95": 120.50625
+    },
+    "p_meet_demand": 0.8479166666666667,
+    "npv": {
+     "mean": 130946.09316303529,
+     "p05": -70007.57094145524,
+     "p95": 342111.209038895,
+     "p_negative": 0.25
+    },
+    "rank": 2,
+    "decision_confidence": 0.2,
+    "shortfall": {
+     "expected": 0.66875,
+     "p90": 2.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "K4",
+    "name": "S4 standard work + break relief",
+    "type": "combination",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 46250.0,
+    "lead_time_weeks": 3.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 114.73541666666667,
+     "p05": 109.31875,
+     "p95": 119.88125
+    },
+    "p_meet_demand": 0.8104166666666667,
+    "npv": {
+     "mean": 139295.80371419212,
+     "p05": -56166.58599664796,
+     "p95": 359507.97188348835,
+     "p_negative": 0.18333333333333332
+    },
+    "rank": 1,
+    "decision_confidence": 0.25,
+    "shortfall": {
+     "expected": 0.88125,
+     "p90": 3.0,
+     "n": 480
+    }
+   },
+   {
+    "id": "K5",
+    "name": "S4 robot assist + second S5 tester",
+    "type": "combination",
+    "capex_usd": 243000.0,
+    "opex_usd_per_year": 18000.0,
+    "lead_time_weeks": 14.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 116.49375,
+     "p05": 111.8125,
+     "p95": 120.75625
+    },
+    "p_meet_demand": 0.8708333333333333,
+    "npv": {
+     "mean": -36446.83725365545,
+     "p05": -272988.04398081254,
+     "p95": 182998.38178350567,
+     "p_negative": 0.5833333333333334
+    },
+    "rank": 13,
+    "decision_confidence": 0.0,
+    "shortfall": {
+     "expected": 0.7333333333333333,
+     "p90": 2.0,
+     "n": 480
+    }
+   }
+  ],
+  "top_two": {
+   "first": "K4",
+   "second": "K3",
+   "diff": {
+    "mean": 8349.710551156824,
+    "lo": -5962.025313982802,
+    "hi": 22661.44641629645,
+    "sd": 55401.541920563206,
+    "n": 60
+   },
+   "p_first_better": 0.6666666666666666,
+   "fragile": true
+  },
+  "decision_confidence_definition": "share of epistemic draws in which the action has the highest incremental NPV among eligible actions (not the chance of meeting demand)"
+ },
+ "service_constrained": {
+  "headline": "K2 is the least-cost service-compliant plan (highest E[NPV] among eligible)",
+  "closest_to_target": null,
+  "demand": 110,
+  "service_threshold": 0.95,
+  "budget": null,
+  "recommended": "K2",
+  "no_action_meets_requirement": false,
+  "ranking": [
+   "K2"
+  ],
+  "rows": [
+   {
+    "id": "A0",
+    "name": "No investment (baseline)",
+    "type": "do_nothing",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 0.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 104.07291666666667,
+     "p05": 99.4625,
+     "p95": 109.54375
+    },
+    "p_meet_demand": 0.14583333333333334,
+    "npv": {
+     "mean": 0.0,
+     "p05": 0.0,
+     "p95": 0.0,
+     "p_negative": 0.0
+    },
+    "reasons": [
+     "P(meet demand) 15% is below the required 95%"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "Standard work and fixture rework at S4",
+    "type": "process_improvement",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 1500.0,
+    "lead_time_weeks": 3.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 107.59375,
+     "p05": 102.0,
+     "p95": 112.06875
+    },
+    "p_meet_demand": 0.4166666666666667,
+    "npv": {
+     "mean": 115864.66099327667,
+     "p05": -783.8850199387401,
+     "p95": 322687.6047506212,
+     "p_negative": 0.06666666666666667
+    },
+    "reasons": [
+     "P(meet demand) 42% is below the required 95%"
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "Robot-assisted screw driving at S4",
+    "type": "robot_assist",
+    "capex_usd": 145000.0,
+    "opex_usd_per_year": 11000.0,
+    "lead_time_weeks": 14.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 106.27291666666666,
+     "p05": 100.49375,
+     "p95": 111.125
+    },
+    "p_meet_demand": 0.34375,
+    "npv": {
+     "mean": -104081.73438132118,
+     "p05": -238047.01496850257,
+     "p95": 129096.32722649239,
+     "p_negative": 0.8333333333333334
+    },
+    "reasons": [
+     "P(meet demand) 34% is below the required 95%"
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "Second electrical tester at S5",
+    "type": "parallel_server",
+    "capex_usd": 98000.0,
+    "opex_usd_per_year": 7000.0,
+    "lead_time_weeks": 10.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 107.56875,
+     "p05": 101.48125,
+     "p95": 114.04375
+    },
+    "p_meet_demand": 0.3770833333333333,
+    "npv": {
+     "mean": 13073.621626307568,
+     "p05": -97132.98994394035,
+     "p95": 193604.3821880598,
+     "p_negative": 0.5333333333333333
+    },
+    "reasons": [
+     "P(meet demand) 38% is below the required 95%"
+    ]
+   },
+   {
+    "id": "A4",
+    "name": "Larger S5 inbound rack (B45: 2 to 5)",
+    "type": "buffer_capacity",
+    "capex_usd": 3500.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 1.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 104.94791666666667,
+     "p05": 99.98125,
+     "p95": 110.50625
+    },
+    "p_meet_demand": 0.18958333333333333,
+    "npv": {
+     "mean": 33952.10368144252,
+     "p05": -3500.0,
+     "p95": 82927.93157255965,
+     "p_negative": 0.08333333333333333
+    },
+    "reasons": [
+     "P(meet demand) 19% is below the required 95%"
+    ]
+   },
+   {
+    "id": "A5",
+    "name": "Relocate the S5 test cell next to S6",
+    "type": "layout",
+    "capex_usd": 28000.0,
+    "opex_usd_per_year": 0.0,
+    "lead_time_weeks": 4.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 104.10833333333333,
+     "p05": 99.59375,
+     "p95": 109.54375
+    },
+    "p_meet_demand": 0.14375,
+    "npv": {
+     "mean": -26288.01363925331,
+     "p05": -34042.30480263538,
+     "p95": -15915.390394729238,
+     "p_negative": 1.0
+    },
+    "reasons": [
+     "P(meet demand) 14% is below the required 95%"
+    ]
+   },
+   {
+    "id": "A6",
+    "name": "S5 preventive maintenance programme",
+    "type": "reliability",
+    "capex_usd": 4000.0,
+    "opex_usd_per_year": 9000.0,
+    "lead_time_weeks": 4.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 105.94583333333334,
+     "p05": 100.7375,
+     "p95": 111.50625
+    },
+    "p_meet_demand": 0.24583333333333332,
+    "npv": {
+     "mean": 54308.24134543143,
+     "p05": -20918.45344737906,
+     "p95": 157329.53823036456,
+     "p_negative": 0.15
+    },
+    "reasons": [
+     "P(meet demand) 25% is below the required 95%"
+    ]
+   },
+   {
+    "id": "OT30",
+    "name": "Break relief: run the line through the 30-minute break",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 44750.0,
+    "lead_time_weeks": 0.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 110.9625,
+     "p05": 105.975,
+     "p95": 116.55624999999999
+    },
+    "p_meet_demand": 0.6208333333333333,
+    "npv": {
+     "mean": 107141.8732782369,
+     "p05": -50358.75281743049,
+     "p95": 224438.39218632603,
+     "p_negative": 0.18333333333333332
+    },
+    "reasons": [
+     "P(meet demand) 62% is below the required 95%"
+    ]
+   },
+   {
+    "id": "OT60",
+    "name": "Planned 60-minute shift extension",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 89500.0,
+    "lead_time_weeks": 0.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 117.89375,
+     "p05": 112.85625,
+     "p95": 124.525
+    },
+    "p_meet_demand": 0.925,
+    "npv": {
+     "mean": 71289.75707488102,
+     "p05": -155739.10593538688,
+     "p95": 282257.7009767091,
+     "p_negative": 0.38333333333333336
+    },
+    "reasons": [
+     "P(meet demand) 92% is below the required 95%"
+    ]
+   },
+   {
+    "id": "OT90",
+    "name": "Planned 90-minute shift extension",
+    "type": "overtime",
+    "capex_usd": 0.0,
+    "opex_usd_per_year": 134250.0,
+    "lead_time_weeks": 0.0,
+    "status": "infeasible",
+    "reasons": [
+     "90 min of overtime exceeds the 60 min per shift that crew and equipment availability allow"
+    ]
+   },
+   {
+    "id": "K1",
+    "name": "S4 standard work + larger S5 rack",
+    "type": "combination",
+    "capex_usd": 12500.0,
+    "opex_usd_per_year": 1500.0,
+    "lead_time_weeks": 3.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 107.99583333333334,
+     "p05": 103.08125,
+     "p95": 112.21249999999999
+    },
+    "p_meet_demand": 0.45208333333333334,
+    "npv": {
+     "mean": 125551.01836868365,
+     "p05": 7888.137172744608,
+     "p95": 320100.50641507236,
+     "p_negative": 0.03333333333333333
+    },
+    "reasons": [
+     "P(meet demand) 45% is below the required 95%"
+    ]
+   },
+   {
+    "id": "K2",
+    "name": "S4 standard work + planned 60-minute extension",
+    "type": "combination",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 91000.0,
+    "lead_time_weeks": 3.0,
+    "status": "eligible",
+    "good_units": {
+     "mean": 121.85625,
+     "p05": 115.95,
+     "p95": 127.14375
+    },
+    "p_meet_demand": 0.9625,
+    "npv": {
+     "mean": 64742.16778400661,
+     "p05": -165106.18462116393,
+     "p95": 280694.12818586366,
+     "p_negative": 0.4
+    },
+    "rank": 1,
+    "decision_confidence": 1.0
+   },
+   {
+    "id": "K3",
+    "name": "S4 standard work + second S5 tester",
+    "type": "combination",
+    "capex_usd": 107000.0,
+    "opex_usd_per_year": 8500.0,
+    "lead_time_weeks": 10.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 114.675,
+     "p05": 108.575,
+     "p95": 120.50625
+    },
+    "p_meet_demand": 0.8479166666666667,
+    "npv": {
+     "mean": 130946.09316303529,
+     "p05": -70007.57094145524,
+     "p95": 342111.209038895,
+     "p_negative": 0.25
+    },
+    "reasons": [
+     "P(meet demand) 85% is below the required 95%"
+    ]
+   },
+   {
+    "id": "K4",
+    "name": "S4 standard work + break relief",
+    "type": "combination",
+    "capex_usd": 9000.0,
+    "opex_usd_per_year": 46250.0,
+    "lead_time_weeks": 3.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 114.73541666666667,
+     "p05": 109.31875,
+     "p95": 119.88125
+    },
+    "p_meet_demand": 0.8104166666666667,
+    "npv": {
+     "mean": 139295.80371419212,
+     "p05": -56166.58599664796,
+     "p95": 359507.97188348835,
+     "p_negative": 0.18333333333333332
+    },
+    "reasons": [
+     "P(meet demand) 81% is below the required 95%"
+    ]
+   },
+   {
+    "id": "K5",
+    "name": "S4 robot assist + second S5 tester",
+    "type": "combination",
+    "capex_usd": 243000.0,
+    "opex_usd_per_year": 18000.0,
+    "lead_time_weeks": 14.0,
+    "status": "below_service",
+    "good_units": {
+     "mean": 116.49375,
+     "p05": 111.8125,
+     "p95": 120.75625
+    },
+    "p_meet_demand": 0.8708333333333333,
+    "npv": {
+     "mean": -36446.83725365545,
+     "p05": -272988.04398081254,
+     "p95": 182998.38178350567,
+     "p_negative": 0.5833333333333334
+    },
+    "reasons": [
+     "P(meet demand) 87% is below the required 95%"
+    ]
+   }
+  ],
+  "top_two": null,
+  "decision_confidence_definition": "share of epistemic draws in which the action has the highest incremental NPV among eligible actions (not the chance of meeting demand)"
+ },
+ "demand_switch_table": [
+  {
+   "demand": 90,
+   "economic_optimum": "A0",
+   "economic_headline": "effectively tied: A0 and A4",
+   "service_constrained": "A0",
+   "p_meet_baseline": 0.99375
+  },
+  {
+   "demand": 95,
+   "economic_optimum": "A0",
+   "economic_headline": "effectively tied: A0 and A4",
+   "service_constrained": "A0",
+   "p_meet_baseline": 0.9541666666666667
+  },
+  {
+   "demand": 100,
+   "economic_optimum": "A4",
+   "economic_headline": "effectively tied: A4 and A1 (economically attractive but insufficient: P(meet) 83% < 95%)",
+   "service_constrained": "OT30",
+   "p_meet_baseline": 0.7916666666666666
+  },
+  {
+   "demand": 105,
+   "economic_optimum": "K1",
+   "economic_headline": "effectively tied: K1 and A1 (economically attractive but insufficient: P(meet) 75% < 95%)",
+   "service_constrained": "K3",
+   "p_meet_baseline": 0.4979166666666667
+  },
+  {
+   "demand": 110,
+   "economic_optimum": "K4",
+   "economic_headline": "effectively tied: K4 and K3 (economically attractive but insufficient: P(meet) 81% < 95%)",
+   "service_constrained": "K2",
+   "p_meet_baseline": 0.14583333333333334
+  },
+  {
+   "demand": 115,
+   "economic_optimum": "K4",
+   "economic_headline": "effectively tied: K4 and K2 (economically attractive but insufficient: P(meet) 57% < 95%)",
+   "service_constrained": null,
+   "p_meet_baseline": 0.016666666666666666
+  },
+  {
+   "demand": 120,
+   "economic_optimum": "K2",
+   "economic_headline": "K2 is the economic optimum (economically attractive but insufficient: P(meet) 68% < 95%)",
+   "service_constrained": null,
+   "p_meet_baseline": 0.0
+  },
+  {
+   "demand": 125,
+   "economic_optimum": "K2",
+   "economic_headline": "K2 is the economic optimum (economically attractive but insufficient: P(meet) 35% < 95%)",
+   "service_constrained": null,
+   "p_meet_baseline": 0.0
+  },
+  {
+   "demand": 130,
+   "economic_optimum": "K2",
+   "economic_headline": "K2 is the economic optimum (economically attractive but insufficient: P(meet) 9% < 95%)",
+   "service_constrained": null,
+   "p_meet_baseline": 0.0
+  }
+ ],
+ "p_meet_definition": "economics and modes: share of M x R simulated shifts meeting demand over parameter and operational uncertainty together; physical table: share of R configured-parameter shifts (operational only). Neither is a ranking confidence.",
+ "git_commit": "b60163bcd9ca2407562c753d4f904c27c2e315e3",
+ "runtime_s": 23.9
+}

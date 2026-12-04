@@ -1,0 +1,185 @@
+{
+ "scenario_id": "C_S5_OUTAGE_100",
+ "family": "C",
+ "title": "S5 tester outage (demand 100)",
+ "label": "SYNTHETIC demonstration case; HYPOTHETICAL stress test, not a recorded failure",
+ "project_hash": "114d043d6343de54",
+ "seed": 42,
+ "replications": 30,
+ "demand": 100,
+ "outages": [
+  {
+   "id": "S5_OUTAGE",
+   "station": "S5",
+   "start_shift_min": 180.0,
+   "end_shift_min": 240.0,
+   "servers": [
+    1
+   ],
+   "label": "Hypothetical 60-minute S5 tester outage, shift minutes 180-240"
+  }
+ ],
+ "action": "none (configured parameters)",
+ "service": {
+  "demand": 100,
+  "n_shifts": 30,
+  "good_units": {
+   "mean": 89.53333333333333,
+   "lo": 88.37416246107567,
+   "hi": 90.69250420559099,
+   "sd": 3.1043166090454433,
+   "n": 30
+  },
+  "shifts_meeting_demand": 0,
+  "p_meet": 0.0,
+  "p_meet_ci95": [
+   0.0,
+   0.11351339476145204
+  ],
+  "expected_shortfall": {
+   "mean": 10.466666666666667,
+   "lo": 9.307495794409002,
+   "hi": 11.625837538924332,
+   "sd": 3.1043166090454437,
+   "n": 30
+  },
+  "p90_shortfall": 14.100000000000001,
+  "max_shortfall": 16.0,
+  "uncertainty": "operational (aleatory) variation across simulated shifts, configured parameters"
+ },
+ "good_units_per_replication": [
+  91,
+  93,
+  92,
+  86,
+  92,
+  88,
+  86,
+  86,
+  88,
+  90,
+  90,
+  88,
+  95,
+  84,
+  87,
+  87,
+  85,
+  96,
+  88,
+  92,
+  87,
+  94,
+  85,
+  91,
+  92,
+  90,
+  90,
+  91,
+  92,
+  90
+ ],
+ "stations_mean_state_fractions": [
+  {
+   "station": "S1",
+   "busy": 0.6754591526666667,
+   "blocked": 0.3245408473333333,
+   "starved": 0.0,
+   "failed": 0.0,
+   "repairing": 0.0
+  },
+  {
+   "station": "S2",
+   "busy": 0.754138660148148,
+   "blocked": 0.2458613398518519,
+   "starved": 0.0,
+   "failed": 0.0,
+   "repairing": 0.0
+  },
+  {
+   "station": "S3",
+   "busy": 0.6998968980740742,
+   "blocked": 0.2622278727407407,
+   "starved": 0.0011609377037037033,
+   "failed": 0.008592592592592593,
+   "repairing": 0.028121698888888887
+  },
+  {
+   "station": "S4",
+   "busy": 0.8402934693333334,
+   "blocked": 0.13508915444444447,
+   "starved": 0.01364274703703704,
+   "failed": 0.0,
+   "repairing": 0.0
+  },
+  {
+   "station": "S5",
+   "busy": 0.7740068977037037,
+   "blocked": 0.0,
+   "starved": 0.041953946222222226,
+   "failed": 0.14604335548148145,
+   "repairing": 0.03799580059259257
+  },
+  {
+   "station": "S6",
+   "busy": 0.6817093194814816,
+   "blocked": 0.0,
+   "starved": 0.31829068051851844,
+   "failed": 0.0,
+   "repairing": 0.0
+  }
+ ],
+ "trace_rep0": {
+  "sha256": "ec664e85e6ffa5920878b79350b7ec151bc50ca29ad0a6248abe018bf4b8174d",
+  "events": 7355,
+  "checks": [
+   {
+    "check": "monotone_time",
+    "passed": true,
+    "detail": "7355 events; 0 out of order"
+   },
+   {
+    "check": "material_conservation",
+    "passed": true,
+    "detail": "released 128 = finished 112 + in system 16 at every time boundary"
+   },
+   {
+    "check": "single_location",
+    "passed": true,
+    "detail": "every part is in exactly one place and moves from where it is"
+   },
+   {
+    "check": "buffer_capacity",
+    "passed": true,
+    "detail": "no buffer exceeds capacity (contents + in transit)"
+   },
+   {
+    "check": "server_capacity",
+    "passed": true,
+    "detail": "no server holds or processes more than one part"
+   },
+   {
+    "check": "routing_order",
+    "passed": true,
+    "detail": "112 finished parts visited S1..S6 in order"
+   },
+   {
+    "check": "failure_timing",
+    "passed": true,
+    "detail": "failure, repair start and repair end are ordered"
+   },
+   {
+    "check": "outage_integrity",
+    "passed": true,
+    "detail": "1 outage window(s) at their configured times; no part started, ended or released inside; 1 opened with a part on the server, held until the window closed"
+   },
+   {
+    "check": "kpi_reconciliation",
+    "passed": true,
+    "detail": "good units 91 = model counter 91; state fractions sum to 1 at every station"
+   }
+  ]
+ },
+ "trace_checks_failed": [],
+ "trace_checks_passed_all_reps": true
+}

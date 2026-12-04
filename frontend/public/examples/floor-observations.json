@@ -1,0 +1,22 @@
+{
+  "window_id": "forming-line-demo-01",
+  "source_kind": "synthetic",
+  "start": "2026-12-01T08:00:00-06:00",
+  "end": "2026-12-01T08:20:00-06:00",
+  "complete": true,
+  "events": [
+    {"source":"Infeed scanner","asset_id":"Forming infeed","event_id":"scan-01","kind":"part_arrival","timestamp":"2026-12-01T08:00:00-06:00","part_id":"F101"},
+    {"source":"Infeed scanner","asset_id":"Forming infeed","event_id":"scan-02","kind":"part_arrival","timestamp":"2026-12-01T08:00:00-06:00","part_id":"F102"},
+    {"source":"Infeed scanner","asset_id":"Forming infeed","event_id":"scan-03","kind":"part_arrival","timestamp":"2026-12-01T08:01:00-06:00","part_id":"F103"},
+    {"source":"Infeed scanner","asset_id":"Forming infeed","event_id":"scan-04","kind":"part_arrival","timestamp":"2026-12-01T08:02:00-06:00","part_id":"F104"},
+    {"source":"Infeed scanner","asset_id":"Forming infeed","event_id":"scan-05","kind":"part_arrival","timestamp":"2026-12-01T08:03:00-06:00","part_id":"F105"},
+    {"source":"Infeed scanner","asset_id":"Forming infeed","event_id":"scan-06","kind":"part_arrival","timestamp":"2026-12-01T08:04:00-06:00","part_id":"F106"},
+    {"source":"Press historian","asset_id":"Hydraulic press 2","event_id":"cycle-01","kind":"cycle_duration","timestamp":"2026-12-01T08:03:00-06:00","value":180,"unit":"s"},
+    {"source":"Press historian","asset_id":"Hydraulic press 2","event_id":"cycle-02","kind":"cycle_duration","timestamp":"2026-12-01T08:07:00-06:00","value":4,"unit":"min"},
+    {"source":"Press historian","asset_id":"Hydraulic press 2","event_id":"cycle-03","kind":"cycle_duration","timestamp":"2026-12-01T08:12:00-06:00","value":300,"unit":"s"},
+    {"source":"Conveyor PLC export","asset_id":"Discharge conveyor","event_id":"state-01","kind":"machine_state","timestamp":"2026-12-01T08:02:00-06:00","state":"running"},
+    {"source":"Conveyor PLC export","asset_id":"Discharge conveyor","event_id":"state-02","kind":"machine_state","timestamp":"2026-12-01T08:06:00-06:00","state":"faulted"},
+    {"source":"Conveyor PLC export","asset_id":"Discharge conveyor","event_id":"state-03","kind":"machine_state","timestamp":"2026-12-01T08:12:00-06:00","state":"idle"},
+    {"source":"Conveyor PLC export","asset_id":"Discharge conveyor","event_id":"state-04","kind":"machine_state","timestamp":"2026-12-01T08:15:00-06:00","state":"running"}
+  ]
+}
