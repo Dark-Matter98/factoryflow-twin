@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { viewLink, type Navigate } from "../app/studioRoute";
 import { FloorStudy } from "../pages/FloorData";
 import { StudioHome, StudyLibrary, ModelTools, studyCards, lineTools } from "../pages/StudioStart";
@@ -40,6 +40,7 @@ function PortfolioStudio() {
     }
   }, [floorStudy, tab]);
   const cell = useRef<HTMLIFrameElement>(null);
+  const [cellReady, setCellReady] = useState(false);
   useEffect(() => {
     if (tab !== "ramp") return;
     function applied(event: MessageEvent) {
@@ -65,7 +66,12 @@ function PortfolioStudio() {
   <main className={tab === "ramp" ? "ramp-workspace" : undefined}><ErrorBoundary>
     {tab === "home" ? <StudioHome go={go}/> : tab === "studies" ? <StudyLibrary go={go}/> :
       floorStudy ? <FloorStudy study={floorStudy} windowId="" query={query} go={go}/> :
-      tab === "ramp" ? <iframe ref={cell} className="ramp-frame" title="Test and pack shift replay" src={"../demo/index.html?" + pilot} allowFullScreen/> :
+      tab === "ramp" ? <>
+        {!cellReady && <p className="cell-loading" role="status">Opening the testing and packing workcell…</p>}
+        <iframe ref={cell} className="ramp-frame" title="Test and pack shift replay"
+          style={{visibility: cellReady ? "visible" : "hidden"}} onLoad={() => setCellReady(true)}
+          src={"../demo/index.html?" + pilot} allowFullScreen/>
+      </> :
       tab === "model" ? <ModelTools go={go}/> : <FullStudio view={tab}/>}
   </ErrorBoundary></main>
   <footer className="studio-public-footer"><a href="../index.html">Product guide &amp; visual credits</a><a href={setup}>Source &amp; local setup</a></footer>
