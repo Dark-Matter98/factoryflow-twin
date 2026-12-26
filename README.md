@@ -29,6 +29,17 @@ Open [FactoryFlow on your computer](http://127.0.0.1:8765/). The local studio ad
 
 **Plant data.** Import the [press cycle CSV](frontend/public/examples/floor-press-cycles.csv), then the [complete synthetic window](frontend/public/examples/floor-observations.json) to add the infeed scans and conveyor states. Select the sealed window and choose a study. For your own equipment, map exported events to the same schema. Each event has a source, asset, event ID and timestamp with a UTC offset. JSON batches go to `POST /api/floor/windows`. Flat exports go to `POST /api/floor/windows/csv` with content type `text/csv`. Multiple batches may share a window ID. Send `complete: true` after all sources have delivered their readings.
 
+**Hall planning.** Open **Studies → Brownfield hall planning** to fit a new line into an occupied machining hall. The synthetic example has eight machines, twelve bays and three product families. The search enumerates approved machine positions and optional aisle crossings within a budget. Every move goes directly into an empty bay and leaves another machine in the same department running. Each selected layout then replays the same five order streams with one forklift.
+
+| Example brief: 12 × 8 m line, $65,000 budget | Machine moves | Cost | Forklift travel per order cohort | Any one crossing closed |
+| --- | --- | --- | --- | --- |
+| Current hall | – | – | 10,853 m | West closure splits the hall |
+| Two crossings (first choice) | 4 | $64,000 | 5,734 m | All machines reachable |
+| One crossing | 4 | $58,000 | 6,716 m | West closure splits the hall |
+| Lowest cost | 1 | $8,000 | 9,338 m | West closure splits the hall |
+
+All three options reserve 96 m². Mean completions by shift end stay at 49.4 in every layout, so the study supports a decision about space, travel and access. It shows no output gain. Travel is loaded plus empty distance, averaged over the five streams. **Download CAD and planning tables** exports DXF block layouts, the from-to matrix, machine capacity, the move sequence and open items for a site review. Machine moves, utilities, egress and turning radii need confirmation on the floor. The same study is available at `POST /api/planning/study`, with files at `POST /api/planning/files`.
+
 **Line modeling.** Start from a synthetic line template. Set the stations, buffers, transfer rules and staffing, then simulate the line and compare service, output and cost. The included management results are simulated reference cases. Model assumptions and calculation details are in [Model assumptions](docs/MODEL_ASSUMPTIONS.md), [KPI definitions](docs/KPI_DEFINITIONS.md) and [Demo data](data/README.md).
 
 ## Rebuild the browser edition

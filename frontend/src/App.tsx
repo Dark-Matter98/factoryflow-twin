@@ -7,6 +7,7 @@ import BuildLine from "./pages/BuildLine";
 import Diagnose from "./pages/Diagnose";
 import LayoutEditor from "./pages/LayoutEditor";
 import IntegratedShift from "./pages/IntegratedShift";
+import HallPlanning from "./pages/HallPlanning";
 import FloorData, { FloorStudy } from "./pages/FloorData";
 import Overview from "./pages/Overview";
 import Report from "./pages/Report";
@@ -84,7 +85,7 @@ function Shell({ tab, windowId, query, cellEntry, setTab }: {
     if (tab === "floor" || windowId) setLastWindow(windowId);
   }, [tab, windowId]);
   useEffect(() => {
-    if (floorStudy || tab === "ramp") {
+    if (floorStudy || tab === "ramp" || tab === "hall") {
       try { sessionStorage.setItem("factoryflow.last-study", location.search); } catch { /* Storage can be disabled. */ }
     }
     document.title = title + " · FactoryFlow";
@@ -143,6 +144,7 @@ function Shell({ tab, windowId, query, cellEntry, setTab }: {
           {tab === "model" && <ModelTools go={setTab}/>}
           {tab === "floor" && <FloorData windowId={windowId} go={setTab}/>}
           {floorStudy && <FloorStudy key={query.toString()} study={floorStudy} windowId={windowId} query={query} go={setTab}/>}
+          {tab === "hall" && <HallPlanning/>}
           {tab === "build" && <BuildLine go={setTab} />}
           {tab === "overview" && <Overview go={setTab} />}
           {tab === "scenarios" && <Scenarios onReplay={() => setTab("factory")} />}

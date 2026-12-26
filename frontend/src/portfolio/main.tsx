@@ -18,6 +18,7 @@ function FullStudio({view}: {view: string}) {
     <h1>{plant ? "Plant data" : names.get(view)}</h1>
     <p>{plant ? "Run FactoryFlow on your computer to import a CSV or JSON export, receive batches through the API, and reopen a saved shift." :
       view === "linked" ? "In the local studio, follow each actuator from upstream assembly into test and pack, then compare shipments at cutoff." :
+      view === "hall" ? "In the local studio, search machine layouts that free floor space for a new line, then compare cost, forklift travel and access." :
       tool?.[2] + " This tool runs in the local line model."}</p>
     <a href={setup}>Run the full studio →</a>
   </header>{plant && <section className="card"><h2>Try a shift with synthetic data</h2>
@@ -31,7 +32,7 @@ function PortfolioStudio() {
   const requested = query.get("view") ?? (query.has("pilot") ? "ramp" : "home");
   const tab = query.has("window") ? "floor" : names.has(requested) ? requested : "home";
   const floorStudy = tab === "queue" || tab === "repair" ? tab : undefined;
-  const study = !!floorStudy || tab === "ramp" || tab === "linked";
+  const study = !!floorStudy || tab === "ramp" || tab === "linked" || tab === "hall";
   const group = study ? "studies" : lineTools.some(([id]) => tab === id) ? "model" : tab;
   useEffect(() => {
     document.title = names.get(tab) + " · FactoryFlow";

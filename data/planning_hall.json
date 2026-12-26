@@ -1,0 +1,23 @@
+{
+  "name": "Actuator machining hall",
+  "basis": "Synthetic block-planning exercise",
+  "columns": 6, "bay_width_m": 6, "bay_depth_m": 8, "aisle_width_m": 2,
+  "extra_crossing_columns": [2, 5], "crossing_cost_usd": 9000,
+  "shift_min": 480, "release_window_min": 380, "forklift_m_per_min": 48,
+  "handling_min_per_trip": 0.8,
+  "machines": {
+    "C1": {"department": "Cut", "home": "N1", "sites": ["N1"], "cycle_min": 7, "move_usd": 25000, "outage_min": 180},
+    "C2": {"department": "Cut", "home": "S4", "sites": ["S4"], "cycle_min": 8, "move_usd": 25000, "outage_min": 180},
+    "M1": {"department": "Machine", "home": "N3", "sites": ["N3", "N2", "N4"], "cycle_min": 13, "move_usd": 18000, "outage_min": 100},
+    "M2": {"department": "Machine", "home": "S1", "sites": ["S1", "S2", "S3"], "cycle_min": 12, "move_usd": 18000, "outage_min": 100},
+    "F1": {"department": "Finish", "home": "S3", "sites": ["S3", "N2", "N3", "S2", "S5"], "cycle_min": 8, "move_usd": 11000, "outage_min": 60},
+    "F2": {"department": "Finish", "home": "N6", "sites": ["N6", "N4", "N5", "S6"], "cycle_min": 6, "move_usd": 11000, "outage_min": 60},
+    "T1": {"department": "Test", "home": "N4", "sites": ["N4", "N2", "N5", "S2", "S3"], "cycle_min": 5, "move_usd": 8000, "outage_min": 45},
+    "T2": {"department": "Test", "home": "S5", "sites": ["S5", "N5", "S2", "S3", "S6"], "cycle_min": 6, "move_usd": 8000, "outage_min": 45}
+  },
+  "families": {
+    "Standard": {"orders": 28, "route": ["C1", "M1", "F1", "T1"]},
+    "Compact": {"orders": 16, "route": ["C2", "M2", "F2", "T2"]},
+    "Service": {"orders": 8, "route": ["C2", "M1", "T2"]}
+  }
+}

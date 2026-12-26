@@ -11,6 +11,7 @@ export const studyCards = [
   { id: "queue", name: "Forming-line queue", question: "Would a second press clear the queue before cutoff?", image: "forming-press", type: "Capacity" },
   { id: "repair", name: "Conveyor repair", question: "How many minutes could shorter repairs recover?", image: "conveyor", type: "Maintenance" },
   { id: "ramp", name: "Test and pack shift replay", question: "Why did a shift miss its shipping target?", image: "test-pack", type: "Shift performance" },
+  { id: "hall", name: "Brownfield hall planning", question: "Where can a new line fit while existing departments stay available?", image: "forming-press", type: "Factory planning" },
 ];
 export const lineTools = [
   ["overview", "Line overview", "Review the active line and its operating targets."],

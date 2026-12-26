@@ -81,6 +81,10 @@ These feed the posteriors in `backend/app/analysis/uncertainty.py`. Priors are c
 
 The action effect ranges (`effect_range_pct`) are engineering-judgement ranges, sampled uniformly, and were fixed before the first economic comparison: A1 4 to 12%, A2 25 to 50%. The capital budget (`capital_budget_usd`) is off by default (null). The service penalty is 0 by default.
 
+## `planning_hall.json`
+
+A synthetic two-row machining hall for the brownfield planning study: building dimensions in meters, eight machines with approved bays, cycle times, move costs (USD) and move outages (minutes), and three product families with their routes and orders per shift. Costs and times are illustrative. The input contract is `backend/app/models/planning_hall.py`.
+
 ## `line_templates/`
 
 Line-builder templates (redesign step R1, D18), each a SYNTHETIC line spec in the format of `backend/app/models/linespec.py`: per station a name, process, cycle mean and CV (or task elements), machines and optional failures (MTBF in busy minutes, MTTR = response + repair); per gap a buffer size and transfer type; plus demand and shift minutes.

@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import ISAAC_SIM_STATUS, MODEL_VERSION, __version__
-from app.api import bay04, catalog, factory, floor_data, line, reports, runs, scenarios, shift_events
+from app.api import bay04, catalog, factory, floor_data, hall_planning, line, reports, runs, scenarios, shift_events
 from app.api.deps import demo, jobs
 from app.services.jobs import ROOT, cache_key, project_hash
 from app.services.run_service import shutdown_pool
@@ -52,6 +52,7 @@ app.include_router(line.router)
 app.include_router(bay04.router)
 app.include_router(shift_events.router)
 app.include_router(floor_data.router)
+app.include_router(hall_planning.router)
 
 
 @app.exception_handler(RequestValidationError)
