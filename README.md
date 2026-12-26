@@ -42,6 +42,18 @@ All three options reserve 96 m². Mean completions by shift end stay at 49.4 in 
 
 **Line modeling.** Start from a synthetic line template. Set the stations, buffers, transfer rules and staffing, then simulate the line and compare service, output and cost. The included management results are simulated reference cases. Model assumptions and calculation details are in [Model assumptions](docs/MODEL_ASSUMPTIONS.md), [KPI definitions](docs/KPI_DEFINITIONS.md) and [Demo data](data/README.md).
 
+**Layout review and value stream.** Open **Line modeling → Layout & flow**, pick **Relocate the S5 test cell next to S6** and run the paired comparison. The studio checks the proposed layout against aisles, clearances and keep-out zones, then runs both layouts over the same 30 simulated shifts. **Value stream** follows the parts finished in the first shift and splits their time from first operation start to final completion.
+
+| Synthetic actuator line | Current | Test cell relocated |
+| --- | --- | --- |
+| Material handler travel per good unit (30 shifts) | 17.2 m | 10.9 m |
+| Active processing per part (first shift) | 22.0 min | 22.0 min |
+| Interrupted during an operation | 0.5 min | 0.5 min |
+| In transfer, by conveyor or handler | 1.6 min | 1.4 min |
+| Waiting, blocked or awaiting pickup | 48.2 min | 48.1 min |
+
+The move shortens handler travel and leaves lead time almost unchanged, because parts spend most of their time waiting between stations. To compare with recorded work, import a CSV with one row per completed operation: work order, part ID, station, start and completion with UTC offsets. The [example history](frontend/public/examples/mes-operation-history.csv) is synthetic. An import reports time at each station and between stations. It cannot separate transfer from waiting, and it leaves the model parameters as entered. The file must follow a single pass through the active route.
+
 ## Rebuild the browser edition
 
 With the dependencies installed, run these commands from the repository root:

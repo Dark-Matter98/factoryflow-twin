@@ -16,7 +16,7 @@ export const studyCards = [
 export const lineTools = [
   ["overview", "Line overview", "Review the active line and its operating targets."],
   ["build", "Build line", "Set the stations, buffers, shifts, and staffing."],
-  ["layout", "Layout & flow", "Place equipment and check material transfers."],
+  ["layout", "Layout & flow", "Move equipment, compare the change, and see where part lead time goes."],
   ["scenarios", "Management cases", "Compare current demand, growth, and a tester outage."],
   ["lab", "Compare improvements", "Run paired trials and compare service, cost, and return."],
   ["diagnose", "Diagnose constraints", "Inspect station loads, queues, and blocked time."],
