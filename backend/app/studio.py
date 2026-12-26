@@ -37,6 +37,11 @@ def tour_script():
     return FileResponse(ROOT / "page.js")
 
 
+@app.get("/factoryflow-v1/results.js", include_in_schema=False)
+def tour_results():
+    return FileResponse(ROOT / "results.js")
+
+
 @app.get("/factoryflow-v1/studio/", include_in_schema=False)
 def open_studio():
     return RedirectResponse("/")

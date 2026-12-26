@@ -44,7 +44,7 @@ All three options reserve 96 m². Mean completions by shift end stay at 49.4 in 
 
 **Layout review and value stream.** Open **Line modeling → Layout & flow**, pick **Relocate the S5 test cell next to S6** and run the paired comparison. The studio checks the proposed layout against aisles, clearances and keep-out zones, then runs both layouts over the same 30 simulated shifts. **Value stream** follows the parts finished in the first shift and splits their time from first operation start to final completion. The page opens with the current-state map, and the comparison adds the proposed state. An imported history gets its own map. Each map can be downloaded as an SVG.
 
-![Current-state value stream map of the synthetic actuator line. Lead time is 72.2 minutes per part, of which 22.0 minutes is process time.](docs/value-stream-map.svg)
+![Current-state value stream map of the synthetic actuator line. Lead time is 72.2 minutes per part, of which 22.0 minutes is process time.](assets/value-stream-current.svg)
 
 The map uses the usual process boxes, data boxes, inventory triangles and timeline. It covers the line from the first station to the last. Supply is always available, and the model has no order schedule or changeovers, so the map says so. Kitting, inspection and test count as process time.
 
@@ -71,7 +71,7 @@ cd ..
 python -m http.server 8000 --bind 127.0.0.1
 ~~~
 
-Open [the browser edition](http://127.0.0.1:8000/studio/). The deployable files are `studio/`, `demo/`, `assets/`, `index.html`, `page.js` and `page.css`. Keep their relative paths together. The tour and its workcell pilot links remain directly accessible.
+Open [the browser edition](http://127.0.0.1:8000/studio/). The deployable files are `studio/`, `demo/`, `assets/`, `index.html`, `page.js`, `results.js` and `page.css`. To refresh the hall layouts on the product page, run `scripts/export_page_results.py`. Keep their relative paths together. The tour and its workcell pilot links remain directly accessible.
 
 ## Visual credits
 
