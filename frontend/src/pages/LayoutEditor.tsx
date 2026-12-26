@@ -180,7 +180,7 @@ function LayoutWorkspace({base, seed}: {base: Project; seed: number}) {
           {err && <p role="alert" className="error">{err}</p>}
         </Section>
       </div>
-      <LayoutReviewEvidence project={base} action={action} review={cmp} check={check} referenceRoutes={baseRoutes}/>
+      <LayoutReviewEvidence project={base} seed={seed} action={action} review={cmp} check={check} referenceRoutes={baseRoutes}/>
     </div>
   );
 }

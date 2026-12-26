@@ -22,6 +22,13 @@ def test_completed_cohort_reconciles_to_trace_across_warmup():
     assert all(s["operation_min"] > 0 for s in stream["stations"])
     assert sum(stream["breakdown"].values()) == pytest.approx(stream["lead_min"])
     assert all(v > 0 for v in stream["breakdown"].values())
+    levels = {b["buffer_id"]: b for b in kpi["buffers"]}
+    s2, s5 = stream["stations"][1], stream["stations"][4]
+    assert "inventory_before" not in stream["stations"][0]
+    assert (s2["inventory_before"], s2["inventory_max"]) == (levels["B12"]["avg_occupancy"], 4)
+    assert s5["inventory_before"] == pytest.approx(levels["O4"]["avg_occupancy"] + levels["B45"]["avg_occupancy"])
+    assert s5["inventory_max"] == 3
+    assert [s["uptime"] for s in stream["stations"]] == [s["availability"] for s in kpi["stations"]]
 
 
 def test_export_history_reconciles_and_ignores_retries():
@@ -64,3 +71,10 @@ def test_submitted_layout_must_match_reference_and_be_feasible():
     del body["reference_factory"]
     action["station_moves"]["S5"]["x"] = -10
     assert "out_of_bounds" in client.post("/api/layout/review", json=body).text
+
+
+def test_current_stream_matches_the_simulated_first_shift():
+    p = load_demo_project()
+    response = TestClient(app).post("/api/layout/stream", json={"project": p.model_dump(), "seed": 42})
+    assert response.status_code == 200
+    assert response.json()["lead_min"] == pytest.approx(simulated_stream(simulate(p.factory, seed=42))["lead_min"])

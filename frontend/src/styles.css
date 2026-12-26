@@ -210,3 +210,5 @@ details.card > summary { cursor: pointer; font-weight: 600; }
 .iv-value { font-size: 12px; fill: var(--ink); font-weight: 600; }
 .iv-axis { font-size: 10px; fill: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vsm { margin: 0 0 14px; }
+.vsm figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }

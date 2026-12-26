@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project, Action, CI } from "../types";
 import { type ValidateResult } from "../services/api";
 import { downloadText } from "../services/download";
-import { readOperations, type LayoutReview, type RecordedStream, type Stream } from "../services/layoutReview";
+import { readOperations, readStream, type LayoutReview, type RecordedStream, type Stream } from "../services/layoutReview";
 import { Section, num, pct, usd } from "./common";
+import ValueStreamMap from "./ValueStreamMap";
 
 const example = "/examples/mes-operation-history.csv";
 const measures = [
@@ -19,8 +20,8 @@ function difference(value: CI | undefined, digits: number) {
   return `${num(value.mean, digits)} (${num(value.lo, digits)} to ${num(value.hi, digits)})`;
 }
 
-export default function LayoutReviewEvidence({ project, action, review, check, referenceRoutes }: {
-  project: Project; action: Action; review: LayoutReview | null; check: ValidateResult | null;
+export default function LayoutReviewEvidence({ project, seed, action, review, check, referenceRoutes }: {
+  project: Project; seed: number; action: Action; review: LayoutReview | null; check: ValidateResult | null;
   referenceRoutes: ValidateResult["routes"] | null;
 }) {
   const [team, setTeam] = useState("");
@@ -34,12 +35,21 @@ export default function LayoutReviewEvidence({ project, action, review, check, r
   const [importing, setImporting] = useState(false);
   const [error, setError] = useState("");
   const file = useRef<HTMLInputElement>(null);
+  const [today, setToday] = useState<Stream | null>(null);
+  const [shown, setShown] = useState("");
+  useEffect(() => {
+    let active = true;
+    readStream(project, seed).then(s => {if (active) setToday(s);}).catch(e => {if (active) setError((e as Error).message);});
+    return () => {active = false;};
+  }, [project, seed]);
   const reference = review?.actions.find(a => a.id === "reference");
   const trial = review?.actions.find(a => a.id === "proposal");
   const sources: {name: string; stream: Stream}[] = [];
   if (reference && trial) sources.push({name: "Current", stream: reference.stream}, {name: "Proposed", stream: trial.stream});
+  else if (today) sources.push({name: "Current", stream: today});
   if (recorded) sources.push({name: recorded.label, stream: recorded.stream});
   const route = project.factory.stations;
+  const mapped = sources.find(s => s.name === shown) ?? sources[0];
   const metricRows = measures.map(([key, label, digits]) =>
     [label, num(reference?.kpis?.[key]?.mean, digits), num(trial?.kpis?.[key]?.mean, digits), difference(trial?.delta?.[key], digits)]);
   const streamRows = route.flatMap((s, i) => {
@@ -76,7 +86,9 @@ export default function LayoutReviewEvidence({ project, action, review, check, r
         content = await response.text();
       }
       const stream = await readOperations(project, content);
-      setRecorded({stream, label: selected ? `${sourceKind} · ${selected.name}` : "Synthetic MES example"});
+      const label = selected ? `${sourceKind} · ${selected.name}` : "Synthetic MES example";
+      setRecorded({stream, label});
+      setShown(label);
     } catch (e) { setError((e as Error).message); } finally { setImporting(false); }
   }
 
@@ -92,7 +104,7 @@ export default function LayoutReviewEvidence({ project, action, review, check, r
       ...check.layout_issues.map(i => i.message), ...routes, "",
       ...(review ? [`Simulation: ${review.replications} paired shifts, seed ${review.seed}, model fingerprint ${review.project_hash}.`,
         service, metricHeaders.join(" | "), ...metricRows.map(r => r.join(" | ")), ""] : ["Simulation pending.", ""]),
-      ...(sources.length ? ["Value stream", method, ...(review ? ["Simulated timings use replication 0."] : []),
+      ...(sources.length ? ["Value stream", method, ...(reference || today ? ["Simulated timings use replication 0."] : []),
         cohort, ...(importSummary ? [importSummary] : []), streamHeaders.join(" | "), ...streamRows.map(r => r.join(" | ")), ""] : []),
       ...(review ? ["Simulated minutes per finished part | Current | Proposed", ...splitRows.map(r => r.join(" | ")), ""] : []),
       "Design decision and open actions", currentNotes || "Awaiting team review."];
@@ -106,9 +118,13 @@ export default function LayoutReviewEvidence({ project, action, review, check, r
       <p className="muted small">The interval describes the mean proposed-minus-current change across simulated shifts.</p>
     </Section>}
     <Section title="Value stream">
+      {mapped && <>
+        {sources.length > 1 && <div className="controls"><label className="field">Map<select value={mapped.name} onChange={e => setShown(e.target.value)}>
+          {sources.map(s => <option key={s.name} value={s.name}>{s.name}</option>)}</select></label></div>}
+        <ValueStreamMap factory={project.factory} stream={mapped.stream} title={`${mapped.name}${mapped.stream === recorded?.stream ? "" : " state"} · ${project.factory.meta.name}`}/></>}
       <p>{method}</p>
       {review && table(["Simulated minutes per finished part", "Current", "Proposed"], splitRows)}
-      <details open={!sources.length}><summary>Import MES operation history</summary>
+      <details><summary>Import MES operation history</summary>
         <p>Export one row per completed operation, with work order, part ID, active station ID, start and completion. Use timestamps with UTC offsets. Align breaks and shift boundaries before comparing recorded and modeled minutes.</p>
         <div className="controls"><label className="field">File provenance<select value={sourceKind} disabled={importing} onChange={e => setSourceKind(e.target.value)}>
           <option>Synthetic</option><option>Plant export</option></select></label>
@@ -119,7 +135,7 @@ export default function LayoutReviewEvidence({ project, action, review, check, r
       </details>
       {error && <p role="alert" className="error">{error}</p>}
       {sources.length > 0 && <><p>{cohort}. {importSummary}</p>
-        {review && <p className="muted small">The simulated map follows parts finished in the first paired shift, including their earlier operations during warm-up.</p>}
+        {<p className="muted small">The simulated map follows parts finished in the first shift, including their earlier operations during warm-up.</p>}
         {table(streamHeaders, streamRows)}</>}
     </Section>
     <Section title="Design team review">

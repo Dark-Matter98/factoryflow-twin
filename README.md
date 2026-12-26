@@ -42,7 +42,11 @@ All three options reserve 96 m². Mean completions by shift end stay at 49.4 in 
 
 **Line modeling.** Start from a synthetic line template. Set the stations, buffers, transfer rules and staffing, then simulate the line and compare service, output and cost. The included management results are simulated reference cases. Model assumptions and calculation details are in [Model assumptions](docs/MODEL_ASSUMPTIONS.md), [KPI definitions](docs/KPI_DEFINITIONS.md) and [Demo data](data/README.md).
 
-**Layout review and value stream.** Open **Line modeling → Layout & flow**, pick **Relocate the S5 test cell next to S6** and run the paired comparison. The studio checks the proposed layout against aisles, clearances and keep-out zones, then runs both layouts over the same 30 simulated shifts. **Value stream** follows the parts finished in the first shift and splits their time from first operation start to final completion.
+**Layout review and value stream.** Open **Line modeling → Layout & flow**, pick **Relocate the S5 test cell next to S6** and run the paired comparison. The studio checks the proposed layout against aisles, clearances and keep-out zones, then runs both layouts over the same 30 simulated shifts. **Value stream** follows the parts finished in the first shift and splits their time from first operation start to final completion. The page opens with the current-state map, and the comparison adds the proposed state. An imported history gets its own map. Each map can be downloaded as an SVG.
+
+![Current-state value stream map of the synthetic actuator line. Lead time is 72.2 minutes per part, of which 22.0 minutes is process time.](docs/value-stream-map.svg)
+
+The map uses the usual process boxes, data boxes, inventory triangles and timeline. It covers the line from the first station to the last. Supply is always available, and the model has no order schedule or changeovers, so the map says so. Kitting, inspection and test count as process time.
 
 | Synthetic actuator line | Current | Test cell relocated |
 | --- | --- | --- |

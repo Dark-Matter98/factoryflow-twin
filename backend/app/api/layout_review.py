@@ -37,6 +37,16 @@ def read_operations(req: OperationsRequest):
         raise HTTPException(422, str(exc)) from exc
 
 
+@router.post("/stream")
+def current_stream(req: DiagnoseRequest):
+    """Value stream of one simulated shift on the active layout."""
+    factory = req.resolve().factory
+    issues = check_layout(factory)
+    if issues:
+        raise HTTPException(422, {"message": "Revise the active plan", "reasons": [i.message for i in issues]})
+    return finite(simulated_stream(simulate(factory, seed=req.seed, replication=0)))
+
+
 @router.post("/preview")
 def preview(req: PreviewRequest):
     reference = req.resolve().factory
@@ -71,7 +81,7 @@ def submit_review(req: ProposalRequest):
                          capex_usd=0, opex_usd_per_year=0, lead_time_weeks=0)
     proposal = req.proposal.model_copy(update={"id": "proposal"})
     study = p.model_copy(update={"actions": [baseline, proposal]})
-    key = cache_key("layout-review-v2", study, {"seed": req.seed, "reps": req.reps})
+    key = cache_key("layout-review-v3", study, {"seed": req.seed, "reps": req.reps})
 
     def run(progress):
         progress(f"Comparing {req.reps} paired shifts and tracing the first shift")

@@ -7,6 +7,7 @@ from datetime import datetime
 from app.models.observation import explicit_zone
 from app.simulation.events import FIELDS
 from app.simulation.line import SimResult
+from app.simulation.metrics import compute_kpis
 
 
 def summarize(route, histories):
@@ -81,6 +82,15 @@ def simulated_stream(run: SimResult):
         transfer = sum(transfer_minutes[p] for p in finished) / len(finished)
         stream["breakdown"] = {"processing": busy, "stopped": max(0, operation - busy), "transfer": transfer,
                                "waiting": max(0, stream["lead_min"] - operation - transfer)}
+    kpis = compute_kpis(run)
+    levels = {b["buffer_id"]: b for b in kpis["buffers"]}
+    for i, (row, kpi) in enumerate(zip(stream["stations"], kpis["stations"], strict=True)):
+        row["uptime"] = kpi["availability"]
+        if i:
+            link = run.factory.links[i - 1]
+            held = [levels[b] for b in (link.buffer, link.out_buffer, link.in_buffer) if b]
+            row["inventory_before"] = sum(b["avg_occupancy"] for b in held)
+            row["inventory_max"] = sum(b["capacity"] for b in held)
     return stream
 
 
